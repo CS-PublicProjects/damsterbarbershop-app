@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx expo install --check
+      - name: Types actueel
+        run: npm run generate:api && git diff --exit-code src/api/schema.generated.ts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --ci --coverage

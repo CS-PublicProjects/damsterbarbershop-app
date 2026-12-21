@@ -9,7 +9,8 @@
     "ios": "expo start --ios",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "generate:api": "node scripts/build-openapi.mjs && openapi-typescript openapi/openapi.merged.json -o src/api/schema.generated.ts"
   },
   "dependencies": {
     "@expo-google-fonts/sofia-sans": "^0.4.3",
