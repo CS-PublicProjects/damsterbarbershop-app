@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { AppState, Linking, StyleSheet, Switch, Text, View } from 'react-native';
 import { useApi } from '../api/ApiProvider';
 import { useMe, useUpdateMe } from '../api/hooks';
@@ -21,6 +22,7 @@ const SWITCHES: { flag: Flag; label: string }[] = [
 export default function NotificationSettingsScreen() {
   const api = useApi();
   const push = usePush();
+  const router = useRouter();
   const me = useMe();
   const update = useUpdateMe();
   const [permission, setPermission] = useState<PushPermission | null>(null);
@@ -42,16 +44,20 @@ export default function NotificationSettingsScreen() {
 
   const data = me.data;
   const prefs = optimistic ?? data?.notifications;
+  // Zonder naam en telefoonnummer zou een wijziging lege waarden sturen: eerst het profiel aanvullen.
+  const profileIncomplete = !!data && (!data.name?.trim() || !data.phone_number?.trim());
+  // Eén opslag tegelijk, zodat antwoorden niet door elkaar lopen.
+  const locked = !data || profileIncomplete || update.isPending;
 
   async function toggle(flag: Flag, value: boolean) {
-    if (!data) return;
+    if (!data || !data.name || !data.phone_number || update.isPending) return;
     const next = { ...(optimistic ?? data.notifications), [flag]: value };
     setError(null);
     setOptimistic(next);
     try {
       await update.mutateAsync({
-        name: data.name ?? '',
-        phone_number: data.phone_number ?? '',
+        name: data.name,
+        phone_number: data.phone_number,
         notifications: next,
       });
     } catch (e) {
@@ -88,6 +94,12 @@ export default function NotificationSettingsScreen() {
         <Button title="Meldingen aanzetten" onPress={() => void enable()} loading={asking} />
       ) : null}
       {me.isError && !data ? <ErrorText error={me.error} /> : null}
+      {profileIncomplete ? (
+        <View style={styles.group}>
+          <Text style={styles.text}>Vul eerst je naam en telefoonnummer in.</Text>
+          <Button variant="lijn" title="Naar profiel" onPress={() => router.push('/kaart/profiel')} />
+        </View>
+      ) : null}
       <View style={styles.group}>
         {SWITCHES.map(({ flag, label }) => (
           <View key={flag} style={styles.row}>
@@ -95,7 +107,7 @@ export default function NotificationSettingsScreen() {
             <Switch
               accessibilityLabel={label}
               value={prefs?.[flag] ?? false}
-              disabled={!data}
+              disabled={locked}
               onValueChange={(v) => void toggle(flag, v)}
               trackColor={{ false: colors.lijn, true: colors.gloed }}
               thumbColor={colors.licht}

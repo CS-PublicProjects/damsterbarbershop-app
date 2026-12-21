@@ -62,8 +62,11 @@ export default function CardScreen() {
       setAccountError(e);
       return;
     }
-    await signOutLocal();
-    router.replace({ pathname: '/welkom', params: { verwijderd: '1' } });
+    try {
+      await signOutLocal();
+    } finally {
+      router.replace({ pathname: '/welkom', params: { verwijderd: '1' } });
+    }
   }
 
   return (

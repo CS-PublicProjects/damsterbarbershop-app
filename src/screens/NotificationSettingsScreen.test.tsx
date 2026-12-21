@@ -2,7 +2,7 @@ import { Linking } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { createFakeBackend, type FakeCall } from '../demo/fakeBackend';
 import { createFakePush } from '../../test/fakePush';
-import { renderWithProviders } from '../../test/render';
+import { mockRouter, renderWithProviders } from '../../test/render';
 import NotificationSettingsScreen from './NotificationSettingsScreen';
 
 const ME = '/api/v1/app/me';
@@ -80,5 +80,40 @@ describe('NotificationSettingsScreen', () => {
     await waitFor(() => expect(screen.getByLabelText(PROMO).props.value).toBe(false));
     expect(screen.queryByText('Open instellingen')).toBeNull();
     expect(screen.queryByText('Meldingen aanzetten')).toBeNull();
+  });
+
+  it('zet de schakelaars uit tijdens het opslaan en eindigt met het laatste serverantwoord', async () => {
+    const backend = createFakeBackend();
+    const base = backend.fetch;
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    backend.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const method = input instanceof Request ? input.method : init?.method;
+      if (method === 'PUT') await gate;
+      return base(input, init);
+    }) as typeof fetch;
+    await renderWithProviders(<NotificationSettingsScreen />, { signedIn: true, backend, push: grantedPush() });
+    await waitFor(() => expect(screen.getByLabelText('Stempels en volle kaart').props.value).toBe(true));
+    await fireEvent(screen.getByLabelText(PROMO), 'valueChange', true);
+    await waitFor(() => expect(screen.getByLabelText('Stempels en volle kaart').props.disabled).toBe(true));
+    await fireEvent(screen.getByLabelText('Stempels en volle kaart'), 'valueChange', false);
+    release();
+    await waitFor(() => expect(screen.getByLabelText('Stempels en volle kaart').props.disabled).toBe(false));
+    expect(puts(backend.calls)).toHaveLength(1);
+    expect(screen.getByLabelText(PROMO).props.value).toBe(true);
+    expect(screen.getByLabelText('Stempels en volle kaart').props.value).toBe(true);
+  });
+
+  it('vraagt eerst om naam en telefoonnummer als die ontbreken', async () => {
+    const backend = createFakeBackend();
+    backend.state.customer = { ...backend.state.customer, phone_number: null };
+    await renderWithProviders(<NotificationSettingsScreen />, { signedIn: true, backend, push: grantedPush() });
+    expect(await screen.findByText('Vul eerst je naam en telefoonnummer in.')).toBeOnTheScreen();
+    expect(screen.getByLabelText(PROMO).props.disabled).toBe(true);
+    await fireEvent.press(screen.getByText('Naar profiel'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/kaart/profiel');
+    expect(puts(backend.calls)).toHaveLength(0);
   });
 });
