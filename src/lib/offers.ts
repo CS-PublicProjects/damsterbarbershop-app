@@ -25,15 +25,15 @@ export function offerApplies(o: Offer, employeeId: number | null, time: string, 
   return bookable(o, now) && o.valid_from <= time && time < o.valid_until && employeeMatches(o, employeeId);
 }
 
-function offerPrice(o: Offer, taskId: number, regular: number): number | null {
+function offerPrice(o: Offer, taskId: number, regular: number | undefined): number | null {
   const item = o.items.find((i) => i.task_id === taskId);
   if (!item) return null;
   if (item.price_in_cents !== null) return item.price_in_cents;
-  if (item.discount_in_cents !== null && !Number.isNaN(regular)) return Math.max(0, regular - item.discount_in_cents);
+  if (item.discount_in_cents !== null && regular !== undefined) return Math.max(0, regular - item.discount_in_cents);
   return null;
 }
 
-function lowest(offers: Offer[], taskId: number, regular: number, applies: (o: Offer) => boolean): Match | null {
+function lowest(offers: Offer[], taskId: number, regular: number | undefined, applies: (o: Offer) => boolean): Match | null {
   let best: Match | null = null;
   for (const o of offers) {
     if (!applies(o)) continue;
@@ -64,9 +64,15 @@ export function priceLines(
 }
 
 /** Hint op de dienststap, vóór er een tijd is gekozen: het tijdvak telt dus niet mee. */
-export function offerHint(taskId: number, employeeId: number | null, offers: Offer[], now: string): string | null {
-  // De gewone prijs is hier niet bekend; een korting zonder vaste prijs geeft geen hint.
-  const best = lowest(offers, taskId, Number.NaN, (o) => bookable(o, now) && employeeMatches(o, employeeId));
+export function offerHint(
+  taskId: number,
+  employeeId: number | null,
+  offers: Offer[],
+  now: string,
+  regularPriceInCents?: number,
+): string | null {
+  // Zonder gewone prijs geeft een korting zonder vaste prijs geen hint.
+  const best = lowest(offers, taskId, regularPriceInCents, (o) => bookable(o, now) && employeeMatches(o, employeeId));
   return best ? `Aanbieding: ${formatPrice(best.price)} (${best.offer.title})` : null;
 }
 

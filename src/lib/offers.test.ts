@@ -98,6 +98,14 @@ describe('offerHint', () => {
     expect(offerHint(9, 4, [offer()], '2026-12-22T08:00:00')).toBeNull();
   });
 
+  it('geeft een hint voor een korting als de gewone prijs bekend is', () => {
+    const discount = offer({
+      items: [{ task_id: 7, task_name: 'Knippen', price_in_cents: null, discount_in_cents: 500 }],
+    });
+    expect(offerHint(7, 4, [discount], '2026-12-22T08:00:00', 3250)).toBe('Aanbieding: €27,50 (Ochtendknip)');
+    expect(offerHint(7, 4, [discount], '2026-12-22T08:00:00')).toBeNull();
+  });
+
   it('geeft null zonder aanbiedingen', () => {
     expect(offerHint(7, 4, [], '2026-12-22T08:00:00')).toBeNull();
   });
