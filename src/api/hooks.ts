@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { saveQr } from '../lib/qrCache';
+import { qrEpoch, saveQrIfCurrent } from '../lib/qrCache';
 import { useApi } from './ApiProvider';
 import { qk } from './queryKeys';
 import type { CreateAppointmentRequest, UpdateMeRequest } from './types';
@@ -24,8 +24,9 @@ export function useLoyalty() {
   return useQuery({
     queryKey: qk.loyalty,
     queryFn: async () => {
+      const since = qrEpoch();
       const loyalty = await api.getLoyalty();
-      if (loyalty.qr_payload != null) await saveQr(loyalty.qr_payload);
+      if (loyalty.qr_payload != null) await saveQrIfCurrent(loyalty.qr_payload, since);
       return loyalty;
     },
   });

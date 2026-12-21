@@ -56,10 +56,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOutLocal = useCallback(async () => {
     if (cleaned.current) return;
     cleaned.current = true;
-    await clearToken();
-    await clearQr();
-    queryClient.clear();
-    setStatus('signedOut');
+    try {
+      await clearToken();
+    } finally {
+      try {
+        await clearQr();
+      } finally {
+        // Ook als de opslag faalt moet de app uitgelogd raken en de cache leeg zijn.
+        queryClient.clear();
+        setStatus('signedOut');
+      }
+    }
     try {
       await push.unregister();
     } catch {
@@ -68,7 +75,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [push, queryClient]);
 
   useEffect(() => {
-    setHandler(() => void signOutLocal());
+    setHandler(() => {
+      signOutLocal().catch(() => undefined);
+    });
     return () => setHandler(null);
   }, [setHandler, signOutLocal]);
 

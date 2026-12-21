@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 import { act, screen, waitFor } from '@testing-library/react-native';
 import { createFakeBackend } from '../demo/fakeBackend';
 import { renderWithProviders } from '../../test/render';
-import { useMe } from '../api/hooks';
+import { useLoyalty, useMe } from '../api/hooks';
 import { loadQr, saveQr } from '../lib/qrCache';
 import { useAuth } from './AuthProvider';
 import { loadToken } from './sessionStore';
@@ -16,6 +16,10 @@ function Show() {
     held.auth = a;
   });
   return <Text testID="status">{a.status}</Text>;
+}
+function WithLoyalty() {
+  useLoyalty();
+  return null;
 }
 function WithMe() {
   const me = useMe();
@@ -120,6 +124,43 @@ describe('AuthProvider', () => {
     push.unregister.mockRejectedValueOnce(new Error('weg'));
     await act(async () => {
       await current().signOutLocal();
+    });
+    expect(screen.getByTestId('status').children).toContain('signedOut');
+  });
+
+  it('bewaart geen QR van een laadverzoek dat na het uitloggen klaar is', async () => {
+    const backend = createFakeBackend();
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => {
+      release = r;
+    });
+    const realFetch = backend.fetch;
+    const slow = ((input: Request) =>
+      input.url.endsWith('/app/loyalty') ? gate.then(() => realFetch(input)) : realFetch(input)) as typeof fetch;
+    const { queryClient } = await renderWithProviders(
+      <>
+        <Show />
+        <WithLoyalty />
+      </>,
+      { backend: { ...backend, fetch: slow }, signedIn: true },
+    );
+    await act(async () => {
+      await current().signOutLocal();
+    });
+    await act(async () => {
+      release();
+      await gate;
+    });
+    await waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    expect(await loadQr()).toBeNull();
+  });
+
+  it('wordt toch uitgelogd als het wissen van het token faalt', async () => {
+    await renderWithProviders(<Show />, { signedIn: true });
+    const store = jest.requireMock('expo-secure-store') as { deleteItemAsync: jest.Mock };
+    store.deleteItemAsync.mockRejectedValueOnce(new Error('keychain'));
+    await act(async () => {
+      await current().signOutLocal().catch(() => undefined);
     });
     expect(screen.getByTestId('status').children).toContain('signedOut');
   });
