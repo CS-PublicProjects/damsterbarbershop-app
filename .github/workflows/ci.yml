@@ -34,7 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      HAS_FIREBASE: ${{ secrets.GOOGLE_SERVICES_JSON_B64 != '' }}
+      HAS_GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON_B64 != '' }}
+      HAS_GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,14 +54,36 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
           restore-keys: gradle-${{ runner.os }}-
       - run: npm ci
-      - name: Firebase-configuratie (alleen als het geheim er is)
-        if: env.HAS_FIREBASE == 'true'
+      - name: google-services.json (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICES_JSON == 'true'
         env:
           GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
         run: |
           mkdir -p secrets
           echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > secrets/google-services.json
+      - name: GoogleService-Info.plist (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICE_INFO_PLIST == 'true'
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
+        run: |
+          mkdir -p secrets
+          echo "$GOOGLE_SERVICE_INFO_PLIST_B64" | base64 --decode > secrets/GoogleService-Info.plist
       - run: npx expo prebuild --platform android --clean
+      - name: Android NDK installeren (met een nieuwe poging)
+        run: |
+          NDK_VERSION=$(grep -E '^ndkVersion' node_modules/react-native/gradle/libs.versions.toml | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ -z "$NDK_VERSION" ]; then echo "NDK-versie niet gevonden" >&2; exit 1; fi
+          echo "NDK $NDK_VERSION"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          for attempt in 1 2 3; do
+            if yes | "$SDKMANAGER" --install "ndk;$NDK_VERSION"; then
+              exit 0
+            fi
+            echo "Poging $attempt mislukt, deelinstallatie opruimen en opnieuw proberen" >&2
+            rm -rf "$ANDROID_HOME/ndk/$NDK_VERSION"
+            sleep 10
+          done
+          exit 1
       - name: Release-APK bouwen
         working-directory: android
         run: ./gradlew :app:assembleRelease --no-daemon
@@ -76,7 +99,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     env:
-      HAS_FIREBASE: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 != '' }}
+      HAS_GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON_B64 != '' }}
+      HAS_GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -87,8 +111,15 @@ jobs:
         with:
           xcode-version: latest-stable
       - run: npm ci
-      - name: Firebase-configuratie (alleen als het geheim er is)
-        if: env.HAS_FIREBASE == 'true'
+      - name: google-services.json (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICES_JSON == 'true'
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+        run: |
+          mkdir -p secrets
+          echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > secrets/google-services.json
+      - name: GoogleService-Info.plist (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICE_INFO_PLIST == 'true'
         env:
           GOOGLE_SERVICE_INFO_PLIST_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
         run: |
