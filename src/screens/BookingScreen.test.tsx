@@ -307,8 +307,15 @@ describe('BookingScreen', () => {
     backend.state.customer = { ...backend.state.customer, name: null, known_names: [] };
     await toReview(backend);
     expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeDisabled();
-    await fireEvent.changeText(screen.getByLabelText('Naam'), 'Sem');
+    for (const text of ['S', 'Se', 'Sem']) {
+      await fireEvent.changeText(screen.getByLabelText('Naam'), text);
+      expect(screen.getByLabelText('Naam').props.value).toBe(text);
+      expect(screen.getByRole('button', { name: 'Iemand anders', selected: true })).toBeOnTheScreen();
+    }
     expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeEnabled();
+    await press('Afspraak maken');
+    await screen.findByText('Boeking bevestigd!');
+    expect(posts(backend)[0].body).toMatchObject({ customer_name: 'Sem' });
   });
 
   it('toont geen telefoonmelding zolang het profiel laadt en preselecteert daarna', async () => {

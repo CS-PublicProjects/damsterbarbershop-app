@@ -89,7 +89,7 @@ export default function BookingScreen() {
 
   // De accountnaam is de voorselectie zolang de klant zelf niets koos; zonder bekende naam opent het veld Naam.
   const customerName = other ? state.customerName : state.customerName || defaultName(me.data);
-  const showOther = other || (!!me.data && customerName === '');
+  const showOther = other || (!!me.data && defaultName(me.data) === '');
 
   const nowLocal = amsterdamNow(now());
   const offerList = offers.data ?? [];
