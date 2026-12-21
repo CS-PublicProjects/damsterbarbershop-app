@@ -29,3 +29,5 @@ coverage/
 *.log
 .env*.local
 .superpowers/
+expo-env.d.ts
+*.tsbuildinfo
