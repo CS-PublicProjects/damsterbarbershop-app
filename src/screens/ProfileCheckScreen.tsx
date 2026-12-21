@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { useMe, useUpdateMe } from '../api/hooks';
-import { ApiError } from '../api/errors';
+import { fieldErrors } from '../lib/fieldErrors';
 import { Button } from '../ui/Button';
 import { ErrorText } from '../ui/ErrorText';
 import { KeyboardForm } from '../ui/KeyboardForm';
@@ -22,11 +22,7 @@ export default function ProfileCheckScreen() {
   const phone = editedPhone ?? me.data?.phone_number ?? '';
   const canSave = !!name.trim() && !!phone.trim() && !update.isPending;
 
-  const err = update.error;
-  const apiErr = err instanceof ApiError ? err : null;
-  const phoneField = apiErr?.field === 'phone_number' || apiErr?.code === 'invalid_phone';
-  const nameField = !phoneField && apiErr?.field === 'name';
-  const formError = err && !phoneField && !nameField ? err : null;
+  const errors = fieldErrors(update.error);
 
   async function save() {
     if (!canSave) return;
@@ -46,7 +42,7 @@ export default function ProfileCheckScreen() {
     <KeyboardForm>
       <Screen title="Klopt dit?">
         <View testID="form-error-wrap">
-          {formError ? <View testID="form-error"><ErrorText error={formError} /></View> : null}
+          {errors.form ? <View testID="form-error"><ErrorText error={errors.form} /></View> : null}
         </View>
         <TextField
           label="Naam"
@@ -55,7 +51,7 @@ export default function ProfileCheckScreen() {
           onChangeText={setEditedName}
           autoComplete="name"
           textContentType="name"
-          error={nameField ? apiErr?.detail : null}
+          error={errors.name}
         />
         <TextField
           label="Telefoonnummer"
@@ -65,7 +61,7 @@ export default function ProfileCheckScreen() {
           keyboardType="phone-pad"
           autoComplete="tel"
           textContentType="telephoneNumber"
-          error={phoneField ? apiErr?.detail : null}
+          error={errors.phone}
         />
         <Button title="Opslaan" onPress={() => void save()} disabled={!canSave} loading={update.isPending} />
       </Screen>

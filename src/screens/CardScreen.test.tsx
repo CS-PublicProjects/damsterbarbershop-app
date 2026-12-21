@@ -11,7 +11,7 @@ describe('CardScreen', () => {
     openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   });
   afterEach(() => {
-    jest.restoreAllMocks();
+    openURL.mockRestore();
   });
 
   it('toont QR, stand en resttekst', async () => {
@@ -67,15 +67,43 @@ describe('CardScreen', () => {
 
   it('rijen navigeren en Privacyverklaring opent de site', async () => {
     await renderWithProviders(<CardScreen />, { signedIn: true });
-    fireEvent.press(screen.getByText('Berichten'));
+    await fireEvent.press(screen.getByText('Berichten'));
     expect(mockRouter.push).toHaveBeenLastCalledWith('/kaart/berichten');
-    fireEvent.press(screen.getByText('Profiel'));
+    await fireEvent.press(screen.getByText('Profiel'));
     expect(mockRouter.push).toHaveBeenLastCalledWith('/kaart/profiel');
-    fireEvent.press(screen.getByText('Meldingen'));
+    await fireEvent.press(screen.getByText('Meldingen'));
     expect(mockRouter.push).toHaveBeenLastCalledWith('/kaart/meldingen');
-    fireEvent.press(screen.getByText('Privacyverklaring'));
+    await fireEvent.press(screen.getByText('Privacyverklaring'));
     expect(openURL).toHaveBeenCalledWith('https://damsterbarbershop.nl/privacy');
     expect(screen.getByText('Versie 1.0.0')).toBeOnTheScreen();
-    expect(screen.queryByText('Uitloggen')).toBeNull();
+  });
+
+  it('stempelkaart laadt nog: geen losse "Laat deze code zien" zonder code', async () => {
+    await renderWithProviders(<CardScreen />, { signedIn: true });
+    expect(screen.queryByText('Laat deze code zien aan de balie')).toBeNull();
+    await screen.findByText('7 / 10');
+    expect(screen.queryByText('Laat deze code zien aan de balie')).toBeNull();
+  });
+
+  it('stempelkaart mislukt zonder bewaarde QR: toont de fout, geen losse tekst', async () => {
+    const backend = createFakeBackend();
+    backend.fail('GET', '/api/v1/app/loyalty', 500, null, 'Stempelkaart laden lukt niet.');
+    await renderWithProviders(<CardScreen />, { signedIn: true, backend });
+    expect(await screen.findByText('Stempelkaart laden lukt niet.')).toBeOnTheScreen();
+    expect(screen.queryByTestId('qr-code')).toBeNull();
+    expect(screen.queryByText('Laat deze code zien aan de balie')).toBeNull();
+  });
+
+  it('enkelvoud bij één stempel te gaan', async () => {
+    const backend = createFakeBackend();
+    backend.state.loyalty = { ...backend.state.loyalty, stamps: 9, full: false };
+    await renderWithProviders(<CardScreen />, { signedIn: true, backend });
+    expect(await screen.findByText('Nog 1 stempel tot een gratis knipbeurt.')).toBeOnTheScreen();
+  });
+
+  it('toont Uitloggen en Account verwijderen boven de versie', async () => {
+    await renderWithProviders(<CardScreen />, { signedIn: true });
+    expect(screen.getByText('Uitloggen')).toBeOnTheScreen();
+    expect(screen.getByText('Account verwijderen')).toBeOnTheScreen();
   });
 });

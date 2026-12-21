@@ -7,7 +7,7 @@ export default function KaartLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.zwart },
         headerTintColor: colors.licht,
-        headerTitleStyle: { fontFamily: fonts.kop, fontSize: 24 },
+        headerTitleStyle: { fontFamily: fonts.kop, fontSize: 32 },
         headerShadowVisible: false,
         contentStyle: { backgroundColor: colors.zwart },
       }}
