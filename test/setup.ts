@@ -1,3 +1,5 @@
+import { setNow } from '../src/lib/clock';
+
 jest.mock('expo-secure-store', () => {
   const store = new Map<string, string>();
   return {
@@ -9,4 +11,9 @@ jest.mock('expo-secure-store', () => {
       store.delete(key);
     }),
   };
+});
+
+// Een vastgezette klok mag nooit in een volgende test doorlekken.
+afterEach(() => {
+  setNow(null);
 });
