@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import type { ExpoConfig } from 'expo/config';
 
 // Firebase-bestanden staan buiten git. Zonder bestanden bouwt de app zonder pushmeldingen;
-// de RNFB-plugins komen erbij zodra minstens een van de twee bestanden bestaat.
+// de RNFB-plugins komen er alleen bij als beide bestanden bestaan: ze breken de prebuild af
+// als het bestand van een van de platformen ontbreekt.
 const googleServicesJson = process.env.GOOGLE_SERVICES_JSON ?? './secrets/google-services.json';
 const googleServiceInfoPlist =
   process.env.GOOGLE_SERVICE_INFO_PLIST ?? './secrets/GoogleService-Info.plist';
@@ -105,7 +106,7 @@ const config: ExpoConfig = {
       'expo-splash-screen',
       { image: './assets/splash-icon.png', imageWidth: 200, backgroundColor: '#000000' },
     ],
-    ...(hasAndroidFirebase || hasIosFirebase
+    ...(hasAndroidFirebase && hasIosFirebase
       ? ['@react-native-firebase/app', '@react-native-firebase/messaging']
       : []),
     './plugins/withAndroidReleaseSigning',

@@ -31,3 +31,4 @@ coverage/
 .superpowers/
 expo-env.d.ts
 *.tsbuildinfo
+assets/brand/logo.svg

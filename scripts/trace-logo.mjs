@@ -1,3 +1,4 @@
+// Experiment: traceert het embleem naar assets/brand/logo.svg (niet in git; te onscherp voor de dunne letters, zie make-icons.mjs).
 // Vergroot het logo 4x, snijdt het ronde embleem uit en traceert het naar een witte SVG.
 import sharp from 'sharp';
 import potrace from 'potrace';

@@ -21,7 +21,10 @@ const SIGNING_BLOCK = `
         }
     `;
 
-/** Ondertekent de release met de uploadsleutel uit de omgeving of gradle-properties, anders met de debug-sleutel. */
+/**
+ * Ondertekent de release met de uploadsleutel uit de omgeving of gradle-properties, anders met de debug-sleutel.
+ * DAMSTER_UPLOAD_STORE_FILE moet een absoluut pad zijn: gradle lost het anders op ten opzichte van android/app.
+ */
 function withAndroidReleaseSigning(config) {
   return withAppBuildGradle(config, (cfg) => {
     let gradle = cfg.modResults.contents;

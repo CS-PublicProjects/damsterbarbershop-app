@@ -69,6 +69,29 @@ describe('app.config', () => {
     expect(cfg.ios?.googleServicesFile).toBe(plist);
   });
 
+  it('met maar een Firebase-bestand geen RNFB-plugins, zodat prebuild niet afbreekt', () => {
+    const json = join(dir, 'alleen-google-services.json');
+    writeFileSync(json, '{}');
+
+    const cfg = loadConfig({
+      GOOGLE_SERVICES_JSON: json,
+      GOOGLE_SERVICE_INFO_PLIST: join(dir, 'ontbreekt.plist'),
+    });
+
+    expect(names(cfg)).not.toContain('@react-native-firebase/app');
+    expect(names(cfg)).not.toContain('@react-native-firebase/messaging');
+    expect(cfg.android?.googleServicesFile).toBe(json);
+    expect(cfg.ios?.googleServicesFile).toBeUndefined();
+  });
+
+  it('gebruikt dynamische frameworks (RNFB 27 met SPM ondersteunt geen statische)', () => {
+    const plugin = (loadConfig().plugins ?? []).find(
+      (p) => Array.isArray(p) && p[0] === 'expo-build-properties',
+    );
+
+    expect(plugin).toEqual(['expo-build-properties', { ios: { useFrameworks: 'dynamic' } }]);
+  });
+
   it('blokkeert AD_ID en heeft geen updates of owner', () => {
     const cfg = loadConfig();
 
