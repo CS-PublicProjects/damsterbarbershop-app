@@ -87,6 +87,24 @@ describe('AppointmentsScreen', () => {
     expect(screen.queryByText('Komend')).toBeNull();
   });
 
+  it('zet de knop op laden zolang het annuleren loopt', async () => {
+    const backend = createFakeBackend();
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const original = backend.fetch;
+    backend.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      if ((init?.method ?? (input as Request).method) === 'DELETE') await gate;
+      return original(input, init);
+    }) as typeof fetch;
+    await renderWithProviders(<AppointmentsScreen />, { signedIn: true, backend });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Annuleren' }));
+    const busy = await screen.findByTestId('button-spinner');
+    expect(busy).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Annuleren' })).toBeDisabled();
+    await act(async () => release());
+    expect(await screen.findByText('Geannuleerd door jou')).toBeOnTheScreen();
+  });
+
   it('zet de knop op laden en negeert een tweede tik tijdens het annuleren', async () => {
     const { backend } = await renderWithProviders(<AppointmentsScreen />, { signedIn: true });
     const button = await screen.findByRole('button', { name: 'Annuleren' });

@@ -10,7 +10,7 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { confirm } from '../ui/confirm';
 import { ErrorText } from '../ui/ErrorText';
-import { Price } from '../ui/Price';
+import { ServicesPrice } from '../ui/ServicesPrice';
 
 const NO_LONGER = 'Annuleren kan niet meer in de app. Bel de zaak';
 
@@ -24,13 +24,11 @@ type Section = { key: string; title: string; data: Item[] };
 const when = (local: string) => `${formatDayDate(local)}, ${formatTime(local)}`;
 
 function Details({ a }: { a: AppAppointment }) {
-  const regular = a.services.reduce((sum, s) => sum + (s.regular_price_in_cents ?? s.price_in_cents), 0);
   return (
     <>
       <Text style={styles.strong}>{when(a.time)}</Text>
       <Text style={styles.text}>bij {a.employee.name}</Text>
-      <Text style={styles.strong}>{a.services.map((s) => s.name).join(' + ')}</Text>
-      <Price cents={a.total_price_in_cents} regularCents={regular > a.total_price_in_cents ? regular : null} />
+      <ServicesPrice appointment={a} />
     </>
   );
 }
@@ -40,6 +38,7 @@ export default function AppointmentsScreen() {
   const appointments = useAppointments();
   const config = useConfig();
   const cancel = useCancelAppointment();
+  const [refreshing, setRefreshing] = useState(false);
   const [cancelling, setCancelling] = useState<number | null>(null);
   const [failed, setFailed] = useState<{ id: number; error: unknown } | null>(null);
   const busy = useRef(false);
@@ -134,8 +133,11 @@ export default function AppointmentsScreen() {
         ItemSeparatorComponent={() => <View style={styles.gap} />}
         refreshControl={
           <RefreshControl
-            refreshing={appointments.isRefetching}
-            onRefresh={() => void appointments.refetch()}
+            refreshing={refreshing}
+            onRefresh={() => {
+              setRefreshing(true);
+              void appointments.refetch().finally(() => setRefreshing(false));
+            }}
             tintColor={colors.licht}
           />
         }

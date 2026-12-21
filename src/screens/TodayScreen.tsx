@@ -12,8 +12,8 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { CardQr } from '../ui/CardQr';
 import { ErrorText } from '../ui/ErrorText';
-import { Price } from '../ui/Price';
 import { Screen } from '../ui/Screen';
+import { ServicesPrice } from '../ui/ServicesPrice';
 
 const OFFLINE_TEXT = 'Geen verbinding. Je code werkt ook zonder internet.';
 
@@ -30,13 +30,11 @@ export function nextAppointment(r: AppAppointmentsResponse, today: string): AppA
 const isNetwork = (e: unknown) => e instanceof ApiError && e.code === 'network';
 
 function AppointmentCard({ appointment: a }: { appointment: AppAppointment }) {
-  const regular = a.services.reduce((sum, s) => sum + (s.regular_price_in_cents ?? s.price_in_cents), 0);
   return (
     <Card style={styles.card}>
       <Text style={styles.time}>{formatTime(a.time)}</Text>
       <Text style={styles.text}>bij {a.employee.name}</Text>
-      <Text style={styles.strong}>{a.services.map((s) => s.name).join(' + ')}</Text>
-      <Price cents={a.total_price_in_cents} regularCents={regular > a.total_price_in_cents ? regular : null} />
+      <ServicesPrice appointment={a} />
       <Text style={styles.text}>Voor {a.customer_name}</Text>
       {a.expected_time ? <Text style={styles.strong}>Kom om {formatTime(a.expected_time)}</Text> : null}
       {a.checked_in ? <Text style={styles.strong}>Ingecheckt</Text> : null}
