@@ -40,7 +40,7 @@ export function usePushHandlers(ready = true): { banner: PushMessage | null; ope
   const deliver = useCallback(
     (data: PushData) => {
       if (statusRef.current === 'signedOut') {
-        router.replace('/welkom' as never);
+        router.replace('/welkom');
         return;
       }
       invalidate(data);
