@@ -1,0 +1,31 @@
+# Afhankelijkheden
+node_modules/
+
+# Expo en native (komen uit `expo prebuild`)
+.expo/
+dist/
+web-build/
+android/
+ios/
+
+# Geheimen en ondertekening: nooit in git
+secrets/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+fastlane/.env*
+!fastlane/.env.example
+
+# Gegenereerd
+openapi/openapi.merged.json
+coverage/
+
+# Overig
+.DS_Store
+*.log
+.env*.local
+.superpowers/
