@@ -1,0 +1,169 @@
+# Release-lanes voor Damster Barbershop (Expo CNG, geen EAS).
+# Geheimen komen uit de omgeving (zie fastlane/.env.example); niets hiervan staat in git.
+
+require 'base64'
+require 'fileutils'
+
+default_platform(:android)
+
+ROOT = File.expand_path('..', FastlaneCore::FastlaneFolder.path).freeze
+APP_ID = 'nl.damsterbarbershop.app'.freeze
+IOS_PROJECT = File.join(ROOT, 'ios/DamsterBarbershop.xcodeproj').freeze
+IOS_WORKSPACE = File.join(ROOT, 'ios/DamsterBarbershop.xcworkspace').freeze
+IOS_SCHEME = 'DamsterBarbershop'.freeze
+
+# Schrijft een base64-geheim naar secrets/<naam>, tenzij het bestand er al is
+# (lokale bestanden gaan voor). Geeft het absolute pad terug.
+def decode_to(path, env_name)
+  full = File.expand_path(path, ROOT)
+  return full if File.exist?(full)
+
+  value = ENV[env_name].to_s
+  UI.user_error!("#{env_name} ontbreekt en #{path} bestaat niet / missing") if value.strip.empty?
+
+  FileUtils.mkdir_p(File.dirname(full))
+  File.binwrite(full, Base64.decode64(value))
+  File.chmod(0o600, full)
+  full
+end
+
+def require_env!(*names)
+  missing = names.select { |n| ENV[n].to_s.strip.empty? }
+  UI.user_error!("Ontbrekende variabelen / missing env: #{missing.join(', ')}") unless missing.empty?
+end
+
+# Beide Firebase-bestanden zijn nodig: de RNFB-plugins worden alleen actief als beide er zijn.
+# Een release zonder push is niet acceptabel, dus hard falen.
+def decode_firebase_files
+  decode_to('secrets/google-services.json', 'GOOGLE_SERVICES_JSON_B64')
+  decode_to('secrets/GoogleService-Info.plist', 'GOOGLE_SERVICE_INFO_PLIST_B64')
+rescue FastlaneCore::Interface::FastlaneError => e
+  UI.user_error!("Firebase-bestanden ontbreken; een release zonder push is niet toegestaan / " \
+                 "Firebase files missing, a release without push is not allowed. #{e.message}")
+end
+
+def asc_api_key
+  require_env!('ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_KEY_P8_B64')
+  app_store_connect_api_key(
+    key_id: ENV.fetch('ASC_KEY_ID'),
+    issuer_id: ENV.fetch('ASC_ISSUER_ID'),
+    key_content: Base64.decode64(ENV.fetch('ASC_KEY_P8_B64')),
+    is_key_content_base64: false,
+    in_house: false
+  )
+end
+
+platform :android do
+  desc 'Bouw een AAB en upload naar de interne test van Google Play'
+  lane :internal do
+    require_env!('PLAY_SERVICE_ACCOUNT_JSON_B64', 'ANDROID_UPLOAD_KEYSTORE_PASSWORD',
+                 'ANDROID_UPLOAD_KEY_ALIAS', 'ANDROID_UPLOAD_KEY_PASSWORD')
+    decode_firebase_files
+    keystore = decode_to('secrets/upload.jks', 'ANDROID_UPLOAD_KEYSTORE_B64')
+    json_key = Base64.decode64(ENV.fetch('PLAY_SERVICE_ACCOUNT_JSON_B64'))
+
+    codes = %w[internal alpha beta production].flat_map do |track|
+      google_play_track_version_codes(package_name: APP_ID, track: track, json_key_data: json_key)
+    rescue StandardError => e
+      UI.important("Geen versiecodes voor track #{track}: #{e.message}")
+      []
+    end
+    next_code = codes.max.to_i + 1
+    UI.message("Volgende versionCode: #{next_code}")
+
+    sh("cd #{ROOT} && BUILD_NUMBER=#{next_code} npx expo prebuild --platform android --clean")
+
+    gradle(
+      task: 'bundle',
+      build_type: 'Release',
+      project_dir: File.join(ROOT, 'android'),
+      properties: {
+        'DAMSTER_UPLOAD_STORE_FILE' => keystore,
+        'DAMSTER_UPLOAD_STORE_PASSWORD' => ENV.fetch('ANDROID_UPLOAD_KEYSTORE_PASSWORD'),
+        'DAMSTER_UPLOAD_KEY_ALIAS' => ENV.fetch('ANDROID_UPLOAD_KEY_ALIAS'),
+        'DAMSTER_UPLOAD_KEY_PASSWORD' => ENV.fetch('ANDROID_UPLOAD_KEY_PASSWORD')
+      }
+    )
+
+    upload_to_play_store(
+      package_name: APP_ID,
+      track: 'internal',
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+      release_status: ENV.fetch('PLAY_RELEASE_STATUS', 'draft'),
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      json_key_data: json_key
+    )
+  end
+
+  desc 'Werk de Play Store-metadata bij (geen binary)'
+  lane :metadata do
+    require_env!('PLAY_SERVICE_ACCOUNT_JSON_B64')
+    upload_to_play_store(
+      package_name: APP_ID,
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      metadata_path: File.join(ROOT, 'fastlane/metadata/android'),
+      json_key_data: Base64.decode64(ENV.fetch('PLAY_SERVICE_ACCOUNT_JSON_B64'))
+    )
+  end
+end
+
+platform :ios do
+  desc 'Bouw en upload naar TestFlight'
+  lane :beta do
+    require_env!('IOS_DIST_CERT_PASSWORD', 'IOS_PROFILE_NAME', 'APPLE_TEAM_ID')
+    decode_firebase_files
+    setup_ci if ENV['CI']
+    api_key = asc_api_key
+
+    next_build = latest_testflight_build_number(
+      app_identifier: APP_ID, api_key: api_key, initial_build_number: 0
+    ) + 1
+    UI.message("Volgende buildnummer: #{next_build}")
+
+    sh("cd #{ROOT} && BUILD_NUMBER=#{next_build} npx expo prebuild --platform ios --clean")
+
+    cert = decode_to('secrets/dist.p12', 'IOS_DIST_CERT_P12_B64')
+    profile = decode_to('secrets/app.mobileprovision', 'IOS_PROFILE_B64')
+    import_certificate(
+      certificate_path: cert,
+      certificate_password: ENV.fetch('IOS_DIST_CERT_PASSWORD'),
+      keychain_name: ENV['MATCH_KEYCHAIN_NAME'] || 'fastlane_tmp_keychain',
+      keychain_password: ENV.fetch('MATCH_KEYCHAIN_PASSWORD', ''),
+      log_output: false
+    )
+    install_provisioning_profile(path: profile)
+
+    profile_name = ENV.fetch('IOS_PROFILE_NAME')
+    update_code_signing_settings(
+      use_automatic_signing: false,
+      team_id: ENV.fetch('APPLE_TEAM_ID'),
+      profile_name: profile_name,
+      code_sign_identity: 'Apple Distribution',
+      path: IOS_PROJECT
+    )
+
+    build_app(
+      workspace: IOS_WORKSPACE,
+      scheme: IOS_SCHEME,
+      export_method: 'app-store',
+      export_options: { provisioningProfiles: { APP_ID => profile_name } }
+    )
+
+    upload_to_testflight(api_key: api_key, skip_waiting_for_build_processing: true)
+  end
+
+  desc 'Werk de App Store-metadata bij (geen binary)'
+  lane :metadata do
+    deliver(
+      api_key: asc_api_key,
+      app_identifier: APP_ID,
+      skip_binary_upload: true,
+      submit_for_review: false,
+      force: true,
+      precheck_include_in_app_purchases: false
+    )
+  end
+end

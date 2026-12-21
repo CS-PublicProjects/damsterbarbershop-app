@@ -32,3 +32,7 @@ coverage/
 expo-env.d.ts
 *.tsbuildinfo
 assets/brand/logo.svg
+
+# Ruby/bundler
+.bundle/
+vendor/bundle/
