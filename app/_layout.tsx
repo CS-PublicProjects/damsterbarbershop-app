@@ -10,7 +10,9 @@ import { createFakeBackend } from '../src/demo/fakeBackend';
 import { demoSeed } from '../src/demo/seed';
 import { now } from '../src/lib/clock';
 import { VersionGate } from '../src/lib/VersionGate';
+import { ForegroundBanner } from '../src/push/ForegroundBanner';
 import { PushProvider } from '../src/push/PushProvider';
+import { usePushHandlers } from '../src/push/usePushHandlers';
 import { useAppFonts } from '../src/theme/fonts';
 
 void SplashScreen.preventAutoHideAsync();
@@ -20,6 +22,7 @@ function Shell() {
   const { status } = useAuth();
   const ready = fontsReady && status !== 'loading';
   useAppStateFocus();
+  const { banner, openBanner } = usePushHandlers();
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
@@ -29,6 +32,7 @@ function Shell() {
   return (
     <VersionGate>
       <Stack screenOptions={{ headerShown: false }} />
+      <ForegroundBanner message={banner} onPress={openBanner} />
     </VersionGate>
   );
 }

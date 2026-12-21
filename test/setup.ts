@@ -27,8 +27,30 @@ jest.mock('../src/ui/confirm', () => ({
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 jest.mock('expo-router', () => require('./expoRouterMock'));
 
+jest.mock('@react-native-firebase/app', () => ({ getApps: jest.fn(() => []) }));
+
+jest.mock('@react-native-firebase/messaging', () => ({
+  AuthorizationStatus: { NOT_DETERMINED: -1, DENIED: 0, AUTHORIZED: 1, PROVISIONAL: 2, EPHEMERAL: 3 },
+  getMessaging: jest.fn(() => ({ mock: 'messaging' })),
+  getToken: jest.fn(async () => 'fcm-token'),
+  deleteToken: jest.fn(async () => undefined),
+  onMessage: jest.fn(() => jest.fn()),
+  onNotificationOpenedApp: jest.fn(() => jest.fn()),
+  onTokenRefresh: jest.fn(() => jest.fn()),
+  getInitialNotification: jest.fn(async () => null),
+  requestPermission: jest.fn(async () => 0),
+  hasPermission: jest.fn(async () => 0),
+  setBackgroundMessageHandler: jest.fn(),
+}));
+
 // Klok, beveiligde opslag en router mogen nooit in een volgende test doorlekken.
 afterEach(() => {
+  // Firebase-mocks terug naar hun standaard: geen app, geen aanroepen.
+  jest.requireMock('@react-native-firebase/app').getApps.mockReset().mockReturnValue([]);
+  const messaging = jest.requireMock('@react-native-firebase/messaging') as Record<string, unknown>;
+  for (const fn of Object.values(messaging)) {
+    if (jest.isMockFunction(fn)) fn.mockClear();
+  }
   (jest.requireMock('expo-secure-store') as { __reset: () => void }).__reset();
   setNow(null);
   resetRouterMock();

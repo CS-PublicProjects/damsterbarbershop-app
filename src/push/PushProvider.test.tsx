@@ -14,7 +14,7 @@ describe('PushProvider', () => {
     expect(push.getPermission).not.toHaveBeenCalled();
   });
 
-  it('createPushService is voorlopig een no-op', async () => {
+  it('createPushService is een no-op zonder Firebase-app', async () => {
     const s = createPushService();
     expect(s.isAvailable()).toBe(false);
     expect(await s.getPermission()).toBe('undetermined');
