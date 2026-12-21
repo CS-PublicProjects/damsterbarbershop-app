@@ -13,6 +13,15 @@ jest.mock('expo-secure-store', () => {
   };
 });
 
+jest.mock('expo-font', () => ({
+  ...jest.requireActual('expo-font'),
+  useFonts: jest.fn(() => [true, null]),
+}));
+
+jest.mock('../src/ui/confirm', () => ({
+  confirm: jest.fn().mockResolvedValue(true),
+}));
+
 // Een vastgezette klok mag nooit in een volgende test doorlekken.
 afterEach(() => {
   setNow(null);
