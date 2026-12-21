@@ -1,5 +1,1 @@
-import { Screen } from '../../src/ui/Screen';
-
-export default function Placeholder() {
-  return <Screen title="Afspraken" />;
-}
+export { default } from '../../src/screens/AppointmentsScreen';
