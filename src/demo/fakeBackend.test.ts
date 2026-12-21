@@ -154,11 +154,11 @@ describe('createFakeBackend', () => {
 
   it('createAppointment geeft 201 met AppAppointment en zet hem in upcoming', async () => {
     const { backend, api } = setup();
-    const made = await book(api, '2026-12-23T10:40:00', null);
+    const made = await book(api, '2026-12-23T14:00:00', null);
 
     expect(made).toMatchObject({
-      time: '2026-12-23T10:40:00',
-      end_time: '2026-12-23T11:10:00',
+      time: '2026-12-23T14:00:00',
+      end_time: '2026-12-23T14:30:00',
       employee: { id: 4, name: 'Kujtim Shabani' },
       customer_name: 'Daan de Vries',
       services: [{ id: 7, name: 'Knippen', price_in_cents: 3250, regular_price_in_cents: null }],
@@ -172,6 +172,18 @@ describe('createFakeBackend', () => {
 
     const { upcoming } = await api.getAppointments();
     expect(upcoming.map((a) => a.id)).toEqual([123, made.id]);
+  });
+
+  it('createAppointment rekent de aanbiedingsprijs uit het contract', async () => {
+    const { api } = setup();
+    const made = await book(api, '2026-12-23T10:40:00', null);
+    expect(made).toMatchObject({
+      services: [{ id: 7, name: 'Knippen', price_in_cents: 2850, regular_price_in_cents: 3250 }],
+      total_price_in_cents: 2850,
+      offer: { id: 1, title: 'Ochtendknip' },
+    });
+    const outside = await book(api, '2026-12-23T14:00:00', 4);
+    expect(outside).toMatchObject({ total_price_in_cents: 3250, offer: null });
   });
 
   it('createAppointment kiest de gevraagde kapper en weigert onbekende taken', async () => {

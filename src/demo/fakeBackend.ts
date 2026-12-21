@@ -13,6 +13,7 @@ import type {
   UpdateMeRequest,
 } from '../api/types';
 import { amsterdamNow, amsterdamToday, now } from '../lib/clock';
+import { priceLines } from '../lib/offers';
 
 export const FAKE_CODE = '123456';
 
@@ -241,19 +242,24 @@ type AppService = AppAppointment['services'][number];
 
 type Pricing = { services: AppService[]; offer: AppAppointment['offer'] };
 
-/**
- * Prijsnaad: hier sluit Task 10 `priceLines` aan, zodat een boeking met een aanbieding
- * de aanbiedingsprijs krijgt. Voor nu geldt de gewone prijs.
- */
-function priceServices(tasks: InfoTask[]): Pricing {
+function priceServices(
+  tasks: InfoTask[],
+  ctx: { employeeId: number | null; time: string; now: string; offers: Offer[] },
+): Pricing {
+  const lines = priceLines(
+    tasks.map((t) => ({ id: t.id ?? 0, name: t.name ?? '', price_in_cents: t.price_in_cents ?? 0 })),
+    ctx,
+  );
+  const offerId = lines.find((l) => l.offerId !== null)?.offerId ?? null;
+  const offer = ctx.offers.find((o) => o.id === offerId);
   return {
-    services: tasks.map((t) => ({
-      id: t.id ?? 0,
-      name: t.name ?? '',
-      price_in_cents: t.price_in_cents ?? 0,
-      regular_price_in_cents: null,
+    services: lines.map((l) => ({
+      id: l.taskId,
+      name: l.name,
+      price_in_cents: l.priceInCents,
+      regular_price_in_cents: l.regularPriceInCents,
     })),
-    offer: null,
+    offer: offer ? { id: offer.id, title: offer.title } : null,
   };
 }
 
@@ -310,7 +316,12 @@ export function createFakeBackend(seed: Partial<FakeState> = {}): FakeBackend {
       return problem(409, 'slot_unavailable', 'Deze tijd is helaas niet meer beschikbaar. Kies een andere tijd.');
     }
     const found = tasks as InfoTask[];
-    const { services, offer } = priceServices(found);
+    const { services, offer } = priceServices(found, {
+      employeeId: b.employee ?? null,
+      time: start,
+      now: amsterdamNow(now()),
+      offers: state.offers,
+    });
     const minutes = found.reduce((sum, t) => sum + (t.duration_in_minutes ?? 0), 0);
     const deadline = shiftMinutes(start, -state.config.cancel_hours * 60);
     const created: AppAppointment = {
