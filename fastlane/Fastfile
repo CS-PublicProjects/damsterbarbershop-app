@@ -13,8 +13,6 @@ IOS_PROJECT = File.join(ROOT, 'ios/DamsterBarbershop.xcodeproj').freeze
 IOS_WORKSPACE = File.join(ROOT, 'ios/DamsterBarbershop.xcworkspace').freeze
 IOS_SCHEME = 'DamsterBarbershop'.freeze
 
-# Schrijft een base64-geheim naar secrets/<naam>, tenzij het bestand er al is
-# (lokale bestanden gaan voor). Geeft het absolute pad terug.
 # Strikte base64-decodering (whitespace/regeleinden worden eerst verwijderd).
 def decode_b64(env_name)
   Base64.strict_decode64(ENV.fetch(env_name).gsub(/\s+/, ''))
@@ -22,6 +20,8 @@ rescue ArgumentError
   UI.user_error!("#{env_name} is geen geldige base64 / is not valid base64")
 end
 
+# Schrijft een base64-geheim naar secrets/<naam>, tenzij het bestand er al is
+# (lokale bestanden gaan voor). Geeft het absolute pad terug.
 def decode_to(path, env_name)
   full = File.expand_path(path, ROOT)
   if File.exist?(full)
@@ -74,13 +74,8 @@ platform :android do
     json_key = decode_b64('PLAY_SERVICE_ACCOUNT_JSON_B64')
 
     codes = %w[internal alpha beta production].flat_map do |track|
+      # Een ontbrekende track geeft []; alle andere fouten laten we bewust doorlopen.
       google_play_track_version_codes(package_name: APP_ID, track: track, json_key_data: json_key)
-    rescue StandardError => e
-      # Alleen een ontbrekende track is acceptabel; auth/netwerkfouten moeten hard falen.
-      raise unless e.message =~ /not\s?found|404|unable to find|no track/i
-
-      UI.important("Track #{track} niet gevonden, overgeslagen: #{e.message}")
-      []
     end
     next_code = codes.max.to_i + 1
     UI.message("Volgende versionCode: #{next_code}")
