@@ -21,8 +21,8 @@ function Shell() {
   const fontsReady = useAppFonts();
   const { status } = useAuth();
   const ready = fontsReady && status !== 'loading';
+  const { banner, openBanner } = usePushHandlers(ready);
   useAppStateFocus();
-  const { banner, openBanner } = usePushHandlers();
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();

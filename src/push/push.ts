@@ -78,6 +78,8 @@ function createFirebasePushService(): PushService {
   const messaging = getMessaging();
   const platform = () => (Platform.OS === 'ios' ? 'IOS' : 'ANDROID') as 'IOS' | 'ANDROID';
   let stopRefresh: (() => void) | null = null;
+  // Een register die nog loopt als unregister draait, mag daarna niet meer abonneren.
+  let generation = 0;
 
   return {
     isAvailable: () => true,
@@ -98,14 +100,17 @@ function createFirebasePushService(): PushService {
       return toPermission(await requestPermission(messaging));
     },
     async register(api) {
+      const gen = generation;
       const token = await getToken(messaging);
       await api.putDevice(platform(), token);
+      if (gen !== generation) return;
       // Eén abonnement op verversen, ook als register vaker wordt aangeroepen.
       stopRefresh ??= onTokenRefresh(messaging, (t) => {
         api.putDevice(platform(), t).catch(() => undefined);
       });
     },
     async unregister() {
+      generation += 1;
       stopRefresh?.();
       stopRefresh = null;
       await deleteToken(messaging);

@@ -117,6 +117,17 @@ describe('registreren', () => {
     await Promise.resolve();
   });
 
+  it('abonneert niet meer op verversen als unregister tijdens register loopt', async () => {
+    let release: (t: string) => void = () => undefined;
+    mocked(getToken).mockImplementationOnce(() => new Promise((r) => (release = r)));
+    const s = createPushService();
+    const pending = s.register(fakeApi());
+    await s.unregister();
+    release('late');
+    await pending;
+    expect(onTokenRefresh).not.toHaveBeenCalled();
+  });
+
   it('unregister stopt het verversen en verwijdert het lokale token', async () => {
     mocked(getToken).mockResolvedValue('tok-1');
     const off = jest.fn();

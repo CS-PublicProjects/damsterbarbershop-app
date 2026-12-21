@@ -3,6 +3,10 @@ import { getMessaging, setBackgroundMessageHandler } from '@react-native-firebas
 
 // Het systeem toont de melding zelf; de app hoeft op de achtergrond niets te doen,
 // maar RNFB eist wel een handler.
-if (getApps().length > 0) {
-  setBackgroundMessageHandler(getMessaging(), async () => undefined);
+try {
+  if (getApps().length > 0) {
+    setBackgroundMessageHandler(getMessaging(), async () => undefined);
+  }
+} catch {
+  // Zonder werkende Firebase-module start de app gewoon zonder achtergrondhandler.
 }

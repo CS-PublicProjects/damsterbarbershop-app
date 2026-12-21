@@ -13,8 +13,8 @@ import { createFakePush } from '../../test/fakePush';
 import { ForegroundBanner } from './ForegroundBanner';
 import { usePushHandlers } from './usePushHandlers';
 
-function Harness() {
-  const { banner, openBanner } = usePushHandlers();
+function Harness({ ready = true }: { ready?: boolean }) {
+  const { banner, openBanner } = usePushHandlers(ready);
   const { signIn } = useAuth();
   return (
     <>
@@ -58,6 +58,37 @@ describe('usePushHandlers', () => {
     await act(async () => release(TEST_TOKEN));
     await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/kaart'));
     expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('wacht ook op de navigator (lettertypen) nadat de sessie al geladen is', async () => {
+    const push = createFakePush();
+    push.setInitialOpened({ type: 'STAMP' });
+    const backend = createFakeBackend();
+    backend.state.token = TEST_TOKEN;
+    await saveToken(TEST_TOKEN);
+    const tree = (ready: boolean) => (
+      <QueryClientProvider client={client}>
+        <ApiProvider fetch={backend.fetch} baseUrl="https://api.test">
+          <PushProvider service={push}>
+            <AuthProvider>
+              <Harness ready={ready} />
+            </AuthProvider>
+          </PushProvider>
+        </ApiProvider>
+      </QueryClientProvider>
+    );
+    const client = createQueryClient({ retry: false });
+    const view = await render(tree(false));
+    await waitFor(() => expect(push.getInitialOpened).toHaveBeenCalled());
+    await flush();
+    expect(mockRouter.push).not.toHaveBeenCalled();
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+    await view.rerender(tree(true));
+    await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/kaart'));
+    // De eerste melding wordt maar één keer opgehaald, ook na een nieuwe render.
+    await view.rerender(tree(true));
+    expect(push.getInitialOpened).toHaveBeenCalledTimes(1);
+    expect(mockRouter.push).toHaveBeenCalledTimes(1);
   });
 
   it('stuurt een koude start via een melding uitgelogd naar Welkom', async () => {

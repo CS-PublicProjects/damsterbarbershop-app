@@ -13,7 +13,7 @@ export const BANNER_MS = 4000;
  * Koppelt pushmeldingen aan de app: toestel registreren na inloggen, tikken op een melding
  * (ook bij een koude start) en meldingen in de voorgrond.
  */
-export function usePushHandlers(): { banner: PushMessage | null; openBanner(): void } {
+export function usePushHandlers(ready = true): { banner: PushMessage | null; openBanner(): void } {
   const push = usePush();
   const api = useApi();
   const router = useRouter();
@@ -33,6 +33,9 @@ export function usePushHandlers(): { banner: PushMessage | null; openBanner(): v
 
   // Tikken op een melding: wacht tot de sessie geladen is, ook bij een koude start.
   const statusRef = useRef(status);
+  // Pas leveren als de sessie geladen is en de navigator er staat (`ready`).
+  const gateOpen = useRef(false);
+  const initialChecked = useRef(false);
   const pending = useRef<PushData | null>(null);
   const deliver = useCallback(
     (data: PushData) => {
@@ -47,34 +50,34 @@ export function usePushHandlers(): { banner: PushMessage | null; openBanner(): v
   );
   const enqueue = useCallback(
     (data: PushData) => {
-      if (statusRef.current === 'loading') pending.current = data;
+      if (!gateOpen.current) pending.current = data;
       else deliver(data);
     },
     [deliver],
   );
 
   useEffect(() => {
-    let alive = true;
-    push
-      .getInitialOpened()
-      .then((d) => {
-        if (alive && d) enqueue(d);
-      })
-      .catch(() => undefined);
-    const off = push.onOpened(enqueue);
-    return () => {
-      alive = false;
-      off();
-    };
+    // De eerste melding wordt native één keer uitgegeven: hooguit één keer per app-run ophalen.
+    if (!initialChecked.current) {
+      initialChecked.current = true;
+      push
+        .getInitialOpened()
+        .then((d) => {
+          if (d) enqueue(d);
+        })
+        .catch(() => undefined);
+    }
+    return push.onOpened(enqueue);
   }, [push, enqueue]);
 
   useEffect(() => {
     statusRef.current = status;
-    if (status === 'loading' || !pending.current) return;
+    gateOpen.current = ready && status !== 'loading';
+    if (!gateOpen.current || !pending.current) return;
     const data = pending.current;
     pending.current = null;
     deliver(data);
-  }, [status, deliver]);
+  }, [status, ready, deliver]);
 
   // Melding terwijl de app open is: alleen onze eigen banner.
   const clearTimer = () => {
