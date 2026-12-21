@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { PricedLine } from '../../lib/offers';
 import { formatDayDate, formatTime } from '../../lib/format';
@@ -17,15 +16,19 @@ type Props = {
   lines: PricedLine[];
   names: string[];
   customerName: string;
-  email: string;
-  phone: string | null;
+  /** Iemand anders: de naam wordt ingetikt. Leeft in het bovenliggende scherm, zodat Terug en Volgende hem bewaren. */
+  other: boolean;
+  onOther: (other: boolean) => void;
+  profile:
+    | { status: 'loading' }
+    | { status: 'error'; error: unknown }
+    | { status: 'ready'; email: string; phone: string | null };
   error?: unknown;
   onName: (name: string) => void;
   onAddPhone: () => void;
 };
 
 export function ReviewStep(p: Props) {
-  const [other, setOther] = useState(false);
   const total = p.lines.reduce((sum, l) => sum + l.priceInCents, 0);
   const regular = p.lines.reduce((sum, l) => sum + (l.regularPriceInCents ?? l.priceInCents), 0);
   return (
@@ -53,34 +56,39 @@ export function ReviewStep(p: Props) {
           <Chip
             key={n}
             label={n}
-            selected={!other && p.customerName === n}
+            selected={!p.other && p.customerName === n}
             onPress={() => {
-              setOther(false);
+              p.onOther(false);
               p.onName(n);
             }}
           />
         ))}
         <Chip
           label="Iemand anders"
-          selected={other}
+          selected={p.other}
           onPress={() => {
-            setOther(true);
+            p.onOther(true);
             p.onName('');
           }}
         />
       </View>
-      {other ? <TextField label="Naam" value={p.customerName} onChangeText={p.onName} autoCapitalize="words" /> : null}
+      {p.other ? (
+        <TextField label="Naam" value={p.customerName} onChangeText={p.onName} autoCapitalize="words" />
+      ) : null}
 
-      {p.phone ? (
+      {p.profile.status === 'loading' ? <Text style={styles.text}>Je gegevens laden...</Text> : null}
+      {p.profile.status === 'error' ? <ErrorText error={p.profile.error} /> : null}
+      {p.profile.status === 'ready' && p.profile.phone ? (
         <Text style={styles.text}>
-          We gebruiken {p.email} en {p.phone} uit je profiel.
+          We gebruiken {p.profile.email} en {p.profile.phone} uit je profiel.
         </Text>
-      ) : (
+      ) : null}
+      {p.profile.status === 'ready' && !p.profile.phone ? (
         <View style={styles.missing}>
           <Text style={styles.strong}>Vul eerst je telefoonnummer in</Text>
           <Button variant="lijn" title="Telefoonnummer toevoegen" onPress={p.onAddPhone} />
         </View>
-      )}
+      ) : null}
       <ErrorText error={p.error} />
     </View>
   );

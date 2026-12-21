@@ -74,6 +74,7 @@ export default function BookingScreen() {
   const create = useCreateAppointment();
   const [state, dispatch] = useReducer(bookingReducer, '', initialBooking);
   const [error, setError] = useState<unknown>(null);
+  const [other, setOther] = useState(false);
   const submitting = useRef(false);
 
   const employeeId = state.employeeId ?? null;
@@ -83,12 +84,12 @@ export default function BookingScreen() {
 
   const act = (action: BookingAction) => {
     setError(null);
-    // De accountnaam is de voorselectie zodra we naar Controleren gaan.
-    if (action.type === 'next' && state.step === 'tijd' && state.customerName === '' && me.data) {
-      dispatch({ type: 'setName', name: defaultName(me.data) });
-    }
     dispatch(action);
   };
+
+  // De accountnaam is de voorselectie zolang de klant zelf niets koos; zonder bekende naam opent het veld Naam.
+  const customerName = other ? state.customerName : state.customerName || defaultName(me.data);
+  const showOther = other || (!!me.data && customerName === '');
 
   const nowLocal = amsterdamNow(now());
   const offerList = offers.data ?? [];
@@ -106,7 +107,7 @@ export default function BookingScreen() {
     setError(null);
     try {
       const appointment = await create.mutateAsync({
-        customer_name: state.customerName.trim(),
+        customer_name: customerName.trim(),
         employee: state.employeeId ?? null,
         customer_desired_tasks: state.taskIds,
         customer_desired_time: desiredTime(state),
@@ -116,6 +117,7 @@ export default function BookingScreen() {
       if (e instanceof ApiError && e.code === 'slot_unavailable') {
         dispatch({ type: 'slotTaken' });
         void queryClient.invalidateQueries({ queryKey: ['info', 'slots'] });
+        void queryClient.invalidateQueries({ queryKey: ['info', 'dates'] });
       }
       setError(e);
     } finally {
@@ -129,7 +131,8 @@ export default function BookingScreen() {
         <Confirmation
           appointment={state.result}
           onDone={() => {
-            dispatch({ type: 'reset', customerName: defaultName(me.data) });
+            dispatch({ type: 'reset', customerName: '' });
+            setOther(false);
             router.replace('/');
           }}
         />
@@ -204,11 +207,21 @@ export default function BookingScreen() {
             offers: offerList,
           })}
           names={knownNames(me.data)}
-          customerName={state.customerName}
-          email={me.data?.email ?? ''}
-          phone={me.data?.phone_number ?? null}
+          customerName={customerName}
+          other={showOther}
+          onOther={setOther}
+          profile={
+            me.data
+              ? { status: 'ready', email: me.data.email, phone: me.data.phone_number }
+              : me.isError
+                ? { status: 'error', error: me.error }
+                : { status: 'loading' }
+          }
           error={error}
-          onName={(name) => dispatch({ type: 'setName', name })}
+          onName={(name) => {
+            setError(null);
+            dispatch({ type: 'setName', name });
+          }}
           onAddPhone={() => router.push('/kaart/profiel')}
         />
       ) : null}
@@ -218,14 +231,14 @@ export default function BookingScreen() {
           <Button
             title="Afspraak maken"
             onPress={() => void submit()}
-            disabled={!hasPhone || !canContinue(state)}
+            disabled={!hasPhone || !canContinue({ ...state, customerName })}
             loading={create.isPending}
           />
         ) : (
           <Button title="Volgende" onPress={() => act({ type: 'next' })} disabled={!canContinue(state)} />
         )}
         {state.step !== 'kapper' ? (
-          <Button variant="tekst" title="Terug" onPress={() => act({ type: 'back' })} />
+          <Button variant="tekst" title="Terug" disabled={create.isPending} onPress={() => act({ type: 'back' })} />
         ) : null}
       </View>
     </Screen>

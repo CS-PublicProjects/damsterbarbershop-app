@@ -139,6 +139,9 @@ describe('BookingScreen', () => {
     await press('Afspraak maken');
     expect(await screen.findByText('Boeking bevestigd!')).toBeOnTheScreen();
     expect(posts(backend)[0].body).toMatchObject({ employee: null });
+    const gets = backend.calls.filter((c) => c.path.startsWith('/api/v1/info/'));
+    expect(gets.filter((c) => c.path.endsWith('/tasks')).every((c) => !c.query.includes('employee_id'))).toBe(true);
+    expect(gets.every((c) => !c.query.includes('userId'))).toBe(true);
     expect(screen.getByText('Kujtim Shabani')).toBeOnTheScreen();
   });
 
@@ -282,5 +285,81 @@ describe('BookingScreen', () => {
     await press('Afspraak maken');
     await screen.findByText('Boeking bevestigd!');
     await waitFor(() => expect(meCalls()).toBeGreaterThan(before));
+  });
+
+  it('bewaart een ingetikte naam na Terug en Volgende en toont het veld nog', async () => {
+    const { backend } = await toReview();
+    await press('Iemand anders');
+    await fireEvent.changeText(screen.getByLabelText('Naam'), 'Sem');
+    await press('Terug');
+    await screen.findByText('Kies datum & tijd');
+    await press('Volgende');
+    await screen.findByText('Voor wie?');
+    expect(screen.getByLabelText('Naam').props.value).toBe('Sem');
+    expect(screen.getByRole('button', { name: 'Iemand anders', selected: true })).toBeOnTheScreen();
+    await press('Afspraak maken');
+    await screen.findByText('Boeking bevestigd!');
+    expect(posts(backend)[0].body).toMatchObject({ customer_name: 'Sem' });
+  });
+
+  it('opent het veld Naam als er geen naam of bekende namen zijn', async () => {
+    const backend = createFakeBackend();
+    backend.state.customer = { ...backend.state.customer, name: null, known_names: [] };
+    await toReview(backend);
+    expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeDisabled();
+    await fireEvent.changeText(screen.getByLabelText('Naam'), 'Sem');
+    expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeEnabled();
+  });
+
+  it('toont geen telefoonmelding zolang het profiel laadt en preselecteert daarna', async () => {
+    const backend = createFakeBackend();
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (release = r));
+    const original = backend.fetch;
+    let gated = false;
+    backend.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      if (gated && url.endsWith('/app/me')) await gate;
+      return original(input, init);
+    }) as typeof fetch;
+    const { queryClient } = await renderWithProviders(<BookingScreen />, { signedIn: true, backend });
+    await fireEvent.press(await screen.findByText('Kujtim Shabani'));
+    await press('Volgende');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Knippen' }));
+    await press('Volgende');
+    await fireEvent.press(await screen.findByText('wo 23 dec'));
+    await fireEvent.press(await screen.findByText('10:40'));
+    gated = true;
+    await act(async () => {
+      queryClient.removeQueries({ queryKey: ['me'] });
+    });
+    await press('Volgende');
+    expect(await screen.findByText('Je gegevens laden...')).toBeOnTheScreen();
+    expect(screen.queryByText('Vul eerst je telefoonnummer in')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeDisabled();
+    await act(async () => release());
+    expect(await screen.findByRole('button', { name: 'Kees de Vries', selected: true })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeEnabled();
+  });
+
+  it('toont de fout als het profiel niet laadt, zonder telefoonmelding', async () => {
+    const backend = createFakeBackend();
+    backend.fail('GET', '/api/v1/app/me', 500, null, 'Profiel niet beschikbaar.');
+    await toReview(backend);
+    expect(await screen.findByText('Profiel niet beschikbaar.')).toBeOnTheScreen();
+    expect(screen.queryByText('Vul eerst je telefoonnummer in')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Afspraak maken' })).toBeDisabled();
+  });
+
+  it('laadt na slot_unavailable ook de dagen opnieuw', async () => {
+    const backend = createFakeBackend();
+    await toReview(backend);
+    const before = backend.calls.filter((c) => c.path === '/api/v1/info/appointments').length;
+    backend.fail('POST', '/api/v1/app/appointments', 409, 'slot_unavailable', 'Weg.');
+    await press('Afspraak maken');
+    await screen.findByText('Weg.');
+    await waitFor(() =>
+      expect(backend.calls.filter((c) => c.path === '/api/v1/info/appointments').length).toBeGreaterThan(before),
+    );
   });
 });
