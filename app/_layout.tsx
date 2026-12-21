@@ -9,6 +9,7 @@ import { env } from '../src/config/env';
 import { createFakeBackend } from '../src/demo/fakeBackend';
 import { demoSeed } from '../src/demo/seed';
 import { now } from '../src/lib/clock';
+import { VersionGate } from '../src/lib/VersionGate';
 import { PushProvider } from '../src/push/PushProvider';
 import { useAppFonts } from '../src/theme/fonts';
 
@@ -25,7 +26,11 @@ function Shell() {
   }, [ready]);
 
   if (!ready) return null;
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <VersionGate>
+      <Stack screenOptions={{ headerShown: false }} />
+    </VersionGate>
+  );
 }
 
 export default function RootLayout() {
