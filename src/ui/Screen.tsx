@@ -21,6 +21,7 @@ export function Screen({ title, scroll = true, refreshing, onRefresh, children }
     <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
       {scroll ? (
         <ScrollView
+          testID="screen-scroll"
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
           refreshControl={

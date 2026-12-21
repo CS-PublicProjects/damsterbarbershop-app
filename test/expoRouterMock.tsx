@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 
 export const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn() };
 
@@ -44,4 +44,19 @@ function Screen() {
 }
 
 export const Stack = Object.assign(Passthrough, { Screen });
-export const Tabs = Object.assign(Passthrough, { Screen });
+type TabOptions = {
+  title?: string;
+  tabBarIcon?: (p: { color: string; size: number; focused: boolean }) => ReactNode;
+};
+
+/** Toont titel en icoon van elke tab, zodat tests de tabbalk kunnen controleren. */
+function TabsScreen({ name, options }: { name: string; options?: TabOptions }) {
+  return (
+    <View testID={`tab-${name}`}>
+      <Text>{options?.title}</Text>
+      {options?.tabBarIcon?.({ color: '#fff', size: 24, focused: false })}
+    </View>
+  );
+}
+
+export const Tabs = Object.assign(Passthrough, { Screen: TabsScreen });

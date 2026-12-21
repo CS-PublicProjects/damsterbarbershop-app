@@ -27,6 +27,15 @@ jest.mock('../src/ui/confirm', () => ({
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 jest.mock('expo-router', () => require('./expoRouterMock'));
 
+jest.mock('react-native-qrcode-svg', () => {
+  const { createElement } = jest.requireActual('react');
+  const { Text } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: ({ value }: { value: string }) => createElement(Text, { testID: 'qr-code' }, value),
+  };
+});
+
 jest.mock('@react-native-firebase/app', () => ({ getApps: jest.fn(() => []) }));
 
 jest.mock('@react-native-firebase/messaging', () => ({
