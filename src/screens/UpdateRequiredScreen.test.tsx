@@ -5,8 +5,6 @@ import { VersionGate } from '../lib/VersionGate';
 import { storeUrl } from '../lib/version';
 import { renderWithProviders } from '../../test/render';
 
-jest.mock('expo-application', () => ({ nativeApplicationVersion: '1.0.0' }));
-
 const ui = (
   <VersionGate>
     <Text>De app zelf</Text>

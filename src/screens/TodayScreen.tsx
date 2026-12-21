@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ApiError } from '../api/errors';
@@ -6,7 +5,7 @@ import { useAppointments, useLoyalty, useOffers } from '../api/hooks';
 import type { AppAppointment, AppAppointmentsResponse } from '../api/types';
 import { amsterdamToday, now } from '../lib/clock';
 import { formatDayDate, formatTime } from '../lib/format';
-import { loadQr } from '../lib/qrCache';
+import { useCardQr } from '../lib/useCardQr';
 import { colors, fonts } from '../theme/tokens';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -47,15 +46,7 @@ export default function TodayScreen() {
   const appointments = useAppointments();
   const loyalty = useLoyalty();
   const offers = useOffers();
-  const [cachedQr, setCachedQr] = useState<string | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    void loadQr().then((qr) => alive && setCachedQr(qr));
-    return () => {
-      alive = false;
-    };
-  }, []);
+  const payload = useCardQr();
 
   const refreshing = appointments.isRefetching || loyalty.isRefetching || offers.isRefetching;
   const refresh = () => {
@@ -64,7 +55,6 @@ export default function TodayScreen() {
     void offers.refetch();
   };
 
-  const payload = loyalty.data?.qr_payload ?? cachedQr;
   const offline = isNetwork(appointments.error) || isNetwork(loyalty.error);
   const today = amsterdamToday(now());
   const data = appointments.data;

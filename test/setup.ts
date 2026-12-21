@@ -15,6 +15,8 @@ jest.mock('expo-secure-store', () => {
   };
 });
 
+jest.mock('expo-application', () => ({ nativeApplicationVersion: '1.0.0' }));
+
 jest.mock('expo-font', () => ({
   ...jest.requireActual('expo-font'),
   useFonts: jest.fn(() => [true, null]),
