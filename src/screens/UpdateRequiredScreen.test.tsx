@@ -1,5 +1,6 @@
 import { Linking, Platform, Text } from 'react-native';
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { qk } from '../api/queryKeys';
 import { createFakeBackend } from '../demo/fakeBackend';
 import { VersionGate } from '../lib/VersionGate';
 import { storeUrl } from '../lib/version';
@@ -51,8 +52,15 @@ describe('VersionGate', () => {
   it('laat de app door als de config niet te laden is', async () => {
     const backend = createFakeBackend();
     backend.fail('GET', '/api/v1/app/config', 0, 'network');
-    await renderWithProviders(ui, { backend });
-    await waitFor(() => expect(screen.getByText('De app zelf')).toBeTruthy());
+    const { queryClient } = await renderWithProviders(ui, { backend });
+    // Eerst wachten tot het verzoek echt mislukt is; tijdens het laden laat de poort de app altijd door.
+    await waitFor(() => expect(queryClient.getQueryState(qk.config)?.status).toBe('error'));
+    expect(backend.calls.filter((c) => c.path === '/api/v1/app/config')).toHaveLength(1);
+    // De foutstatus laten doorrenderen voordat we kijken wat er in beeld staat.
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(screen.getByText('De app zelf')).toBeTruthy();
     expect(screen.queryByText('Nieuwe versie nodig')).toBeNull();
   });
 });
