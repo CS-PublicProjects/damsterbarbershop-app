@@ -21,7 +21,6 @@ fastlane/.env*
 !fastlane/.env.example
 
 # Gegenereerd
-openapi/openapi.merged.json
 coverage/
 
 # Overig

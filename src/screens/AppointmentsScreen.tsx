@@ -84,8 +84,8 @@ export default function AppointmentsScreen() {
       return (
         <Card style={styles.card}>
           <Text style={styles.strong}>{when(c.time)}</Text>
-          <Text style={styles.text}>bij {c.employee_name}</Text>
-          <Text style={styles.strong}>{c.services}</Text>
+          {c.employee_name ? <Text style={styles.text}>bij {c.employee_name}</Text> : null}
+          {c.services ? <Text style={styles.strong}>{c.services}</Text> : null}
           <Text style={styles.text}>{c.by_customer ? 'Geannuleerd door jou' : 'Geannuleerd door de zaak'}</Text>
         </Card>
       );

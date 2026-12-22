@@ -84,6 +84,15 @@ describe('TodayScreen', () => {
     expect(await screen.findAllByTestId('qr-code')).toHaveLength(1);
   });
 
+  it('laat de regel "Voor ..." weg zonder klantnaam', async () => {
+    const backend = createFakeBackend();
+    backend.state.appointments = [appt({ id: 1, customer_name: null })];
+    await renderWithProviders(<TodayScreen />, { signedIn: true, backend });
+    expect(await screen.findByText(/^bij /)).toBeOnTheScreen();
+    expect(screen.queryByText(/^Voor /)).toBeNull();
+    expect(screen.queryByText(/null/)).toBeNull();
+  });
+
   it('toont de volgende afspraak zonder afspraak vandaag', async () => {
     await renderWithProviders(<TodayScreen />, { signedIn: true, backend: withoutToday() });
     expect(await screen.findByText('Volgende afspraak')).toBeOnTheScreen();

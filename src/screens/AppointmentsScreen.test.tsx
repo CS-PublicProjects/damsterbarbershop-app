@@ -135,4 +135,15 @@ describe('AppointmentsScreen', () => {
     await renderWithProviders(<AppointmentsScreen />, { signedIn: true, backend });
     expect(await screen.findByRole('alert')).toBeOnTheScreen();
   });
+
+  it('toont een geannuleerde afspraak zonder medewerker of diensten zonder "null"', async () => {
+    const backend = createFakeBackend();
+    backend.state.cancelled = [
+      { ...backend.state.cancelled[0], employee_name: null, services: null },
+    ];
+    await renderWithProviders(<AppointmentsScreen />, { signedIn: true, backend });
+    expect(await screen.findByText('Geannuleerd door de zaak')).toBeOnTheScreen();
+    expect(screen.queryByText(/null/)).toBeNull();
+    expect(screen.queryByText('bij Ardit Berisha')).toBeNull();
+  });
 });

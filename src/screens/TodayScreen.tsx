@@ -34,7 +34,7 @@ function AppointmentCard({ appointment: a }: { appointment: AppAppointment }) {
       <Text style={styles.time}>{formatTime(a.time)}</Text>
       <Text style={styles.text}>bij {a.employee.name}</Text>
       <ServicesPrice appointment={a} />
-      <Text style={styles.text}>Voor {a.customer_name}</Text>
+      {a.customer_name ? <Text style={styles.text}>Voor {a.customer_name}</Text> : null}
       {a.expected_time ? <Text style={styles.strong}>Kom om {formatTime(a.expected_time)}</Text> : null}
       {a.checked_in ? <Text style={styles.strong}>Ingecheckt</Text> : null}
     </Card>

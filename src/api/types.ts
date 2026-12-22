@@ -34,13 +34,18 @@ export type AppAppointment = Strict<
   Schemas['AppAppointment'],
   {
     employee: AppEmployee;
+    customer_name: string | null;
     services: AppService[];
     offer: AppOfferRef | null;
     delay_minutes: number | null;
     expected_time: string | null;
   }
 >;
-export type CancelledAppointment = Strict<Schemas['AppCancelledAppointment']>;
+// De kolommen van een geannuleerde afspraak zijn nullable in de API (RevokedAppointment).
+export type CancelledAppointment = Strict<
+  Schemas['AppCancelledAppointment'],
+  { employee_name: string | null; services: string | null }
+>;
 export type AppAppointmentsResponse = {
   upcoming: AppAppointment[];
   past: AppAppointment[];
