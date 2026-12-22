@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "generate:api": "node scripts/build-openapi.mjs && openapi-typescript openapi/openapi.merged.json -o src/api/schema.generated.ts"
+    "generate:api": "node scripts/build-openapi.mjs && openapi-typescript openapi/openapi.merged.json -o src/api/schema.generated.ts",
+    "screenshots:ios": "bash scripts/screenshots-ios.sh",
+    "screenshots:android": "bash scripts/screenshots-android.sh"
   },
   "dependencies": {
     "@expo-google-fonts/sofia-sans": "^0.4.3",

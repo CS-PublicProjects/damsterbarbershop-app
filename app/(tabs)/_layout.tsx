@@ -31,10 +31,10 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: fonts.tekstVet },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Vandaag', tabBarIcon: icon('today-outline') }} />
-      <Tabs.Screen name="boeken" options={{ title: 'Boeken', tabBarIcon: icon('cut-outline') }} />
-      <Tabs.Screen name="afspraken" options={{ title: 'Afspraken', tabBarIcon: icon('calendar-outline') }} />
-      <Tabs.Screen name="kaart" options={{ title: 'Kaart & meer', tabBarIcon: icon('qr-code-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Vandaag', tabBarButtonTestID: 'tab-index', tabBarIcon: icon('today-outline') }} />
+      <Tabs.Screen name="boeken" options={{ title: 'Boeken', tabBarButtonTestID: 'tab-boeken', tabBarIcon: icon('cut-outline') }} />
+      <Tabs.Screen name="afspraken" options={{ title: 'Afspraken', tabBarButtonTestID: 'tab-afspraken', tabBarIcon: icon('calendar-outline') }} />
+      <Tabs.Screen name="kaart" options={{ title: 'Kaart & meer', tabBarButtonTestID: 'tab-kaart', tabBarIcon: icon('qr-code-outline') }} />
     </Tabs>
   );
 }

@@ -1,0 +1,1 @@
+Eerste versie van de Damster Barbershop-app: afspraken maken, je QR-code en stempelkaart en aanbiedingen alleen in de app.

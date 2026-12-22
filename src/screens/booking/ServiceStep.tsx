@@ -28,6 +28,7 @@ export function ServiceStep({ groups, selected, employeeId, offers, now, onToggl
             return (
               <Pressable
                 key={s.id}
+                testID={`service-${s.id}`}
                 accessibilityRole="button"
                 accessibilityLabel={s.name}
                 accessibilityState={{ selected: on }}

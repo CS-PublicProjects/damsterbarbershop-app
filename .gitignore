@@ -5,8 +5,8 @@ node_modules/
 .expo/
 dist/
 web-build/
-android/
-ios/
+/android/
+/ios/
 
 # Geheimen en ondertekening: nooit in git
 secrets/
@@ -36,3 +36,6 @@ assets/brand/logo.svg
 # Ruby/bundler
 .bundle/
 vendor/bundle/
+
+# Schermafbeeldingsbouw en Maestro-uitvoer
+/build/

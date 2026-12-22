@@ -1,0 +1,122 @@
+# Klantset: 13 schermen uit de demomodus (zonder "kaart vol", dat doet client-kaart-vol.yaml).
+# Bouw met EXPO_PUBLIC_DEMO=1 EXPO_PUBLIC_DEMO_HINT=0. Draai voor 12:30 's ochtends Amsterdamse tijd
+# (de demo-afspraak van 14:30 is dan nog te annuleren).
+appId: nl.damsterbarbershop.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Inloggen met e-mail'
+    timeout: 60000
+- tapOn: 'Inloggen met e-mail'
+- tapOn:
+    id: 'email-input'
+- inputText: 'demo@damsterbarbershop.nl'
+- takeScreenshot: 01-inloggen-email
+- hideKeyboard
+- tapOn: 'Stuur code'
+- extendedWaitUntil:
+    visible: 'Code invoeren'
+    timeout: 20000
+- tapOn:
+    id: 'code-input'
+- inputText: '123'
+- takeScreenshot: 02-inloggen-code
+- inputText: '456'
+- extendedWaitUntil:
+    visible: 'Opslaan'
+    timeout: 20000
+- hideKeyboard
+- tapOn: 'Opslaan'
+- extendedWaitUntil:
+    visible: 'Niet nu'
+    timeout: 20000
+- tapOn: 'Niet nu'
+
+- extendedWaitUntil:
+    visible: 'Laat deze code zien aan de balie'
+    timeout: 30000
+- takeScreenshot: 03-vandaag-met-afspraak
+
+# Boeken
+- tapOn:
+    id: 'tab-boeken'
+- extendedWaitUntil:
+    visible: 'Geen voorkeur'
+    timeout: 20000
+- takeScreenshot: 05-boeken-kapper
+- tapOn: 'Geen voorkeur'
+- tapOn: 'Volgende'
+- extendedWaitUntil:
+    visible:
+      id: 'service-7'
+    timeout: 20000
+- tapOn:
+    id: 'service-7'
+- tapOn: 'Volgende'
+- extendedWaitUntil:
+    visible: '[a-z]{2} [0-9]{1,2} [a-z]{3}'
+    timeout: 20000
+- tapOn: '[a-z]{2} [0-9]{1,2} [a-z]{3}'
+- extendedWaitUntil:
+    visible: 'Aanbieding'
+    timeout: 20000
+- takeScreenshot: 06-boeken-datum-tijd
+- tapOn: '09:00'
+- tapOn: 'Volgende'
+- extendedWaitUntil:
+    visible: 'Voor wie?'
+    timeout: 20000
+- takeScreenshot: 07-boeken-controleren
+
+# Afspraken: komend, dan annuleren
+- tapOn:
+    id: 'tab-afspraken'
+- extendedWaitUntil:
+    visible: 'Komend'
+    timeout: 20000
+- takeScreenshot: 08-afspraken-komend
+- tapOn: 'Annuleren'
+- tapOn: 'Ja, annuleren'
+- extendedWaitUntil:
+    visible: 'Geannuleerd'
+    timeout: 20000
+- scrollUntilVisible:
+    element: 'Geannuleerd door jou'
+- takeScreenshot: 09-afspraken-geannuleerd
+
+# Vandaag zonder afspraak
+- tapOn:
+    id: 'tab-index'
+- extendedWaitUntil:
+    visible: 'Je hebt geen afspraak gepland.'
+    timeout: 20000
+- takeScreenshot: 04-vandaag-zonder-afspraak
+
+# Kaart & meer
+- tapOn:
+    id: 'tab-kaart'
+- extendedWaitUntil:
+    visible: 'Nog 3 stempels.*'
+    timeout: 20000
+- takeScreenshot: 10-stempelkaart
+- tapOn: 'Berichten.*'
+- extendedWaitUntil:
+    visible:
+      id: 'message-title'
+    timeout: 20000
+- takeScreenshot: 12-berichten
+- tapOn:
+    id: 'tab-kaart'
+- tapOn: 'Profiel.*'
+- extendedWaitUntil:
+    visible: 'Telefoonnummer'
+    timeout: 20000
+- takeScreenshot: 13-profiel
+- tapOn:
+    id: 'tab-kaart'
+- tapOn: 'Meldingen.*'
+- extendedWaitUntil:
+    visible: 'Herinnering voor je afspraak'
+    timeout: 20000
+- takeScreenshot: 14-meldingen

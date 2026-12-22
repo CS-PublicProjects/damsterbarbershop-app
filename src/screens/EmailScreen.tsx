@@ -43,6 +43,7 @@ export default function EmailScreen() {
       <Screen title="Inloggen">
         <TextField
           label="E-mailadres"
+          testID="email-input"
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"

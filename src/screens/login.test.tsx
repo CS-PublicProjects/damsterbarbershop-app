@@ -9,11 +9,12 @@ import CodeScreen from './CodeScreen';
 
 const CODE_PATH = '/api/v1/app/auth/code';
 
-jest.mock('../config/env', () => ({ env: { apiUrl: 'https://api.test', demo: false, iosAppStoreId: null } }));
-const mockEnv = jest.requireMock('../config/env').env as { demo: boolean };
+jest.mock('../config/env', () => ({ env: { apiUrl: 'https://api.test', demo: false, hideDemoHint: false, iosAppStoreId: null } }));
+const mockEnv = jest.requireMock('../config/env').env as { demo: boolean; hideDemoHint: boolean };
 
 afterEach(() => {
   mockEnv.demo = false;
+  mockEnv.hideDemoHint = false;
 });
 
 describe('WelcomeScreen', () => {
@@ -103,6 +104,13 @@ describe('CodeScreen', () => {
     mockEnv.demo = true;
     await renderWithProviders(<CodeScreen />);
     expect(screen.getByText('Demo: gebruik code 123456')).toBeTruthy();
+  });
+
+  it('verbergt de democode als het hint uit staat (schermafbeeldingen)', async () => {
+    mockEnv.demo = true;
+    mockEnv.hideDemoHint = true;
+    await renderWithProviders(<CodeScreen />);
+    expect(screen.queryByText('Demo: gebruik code 123456')).toBeNull();
   });
 
   it('logt in met de goede code en gaat naar gegevens bij de eerste keer', async () => {

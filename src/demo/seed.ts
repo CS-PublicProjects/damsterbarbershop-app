@@ -16,7 +16,8 @@ function addMinutes(time: string, minutes: number): string {
 }
 
 /** Voorbeelddata relatief aan `at`, voor de demomodus en de winkelscreenshots. */
-export function demoSeed(at: Date): FakeState {
+export function demoSeed(at: Date, scenario: string | undefined = process.env.EXPO_PUBLIC_DEMO_SCENARIO): FakeState {
+  const cardFull = scenario === 'kaart-vol';
   const today = amsterdamToday(at);
   const nowLocal = amsterdamNow(at);
   const cancelHours = 2;
@@ -135,10 +136,10 @@ export function demoSeed(at: Date): FakeState {
     loyalty: {
       enabled: true,
       qr_payload: 'damster:card:5d2f9a1c',
-      stamps: 7,
+      stamps: cardFull ? 10 : 7,
       stamps_required: 10,
       reward_text: 'gratis knipbeurt',
-      full: false,
+      full: cardFull,
     },
     messages: [
       {

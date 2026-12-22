@@ -92,9 +92,10 @@ export default function CodeScreen() {
           textContentType="oneTimeCode"
           autoComplete="one-time-code"
           maxLength={6}
+          testID="code-input"
           autoFocus
         />
-        {env.demo ? <Text style={styles.text}>Demo: gebruik code 123456</Text> : null}
+        {env.demo && !env.hideDemoHint ? <Text style={styles.text}>Demo: gebruik code 123456</Text> : null}
         <ErrorText error={error} />
         <Button title="Inloggen" onPress={() => void verify(code)} loading={busy} disabled={code.length !== 6} />
         <Text style={styles.muted}>Geen mail? Kijk in je spam of vraag een nieuwe code aan.</Text>
