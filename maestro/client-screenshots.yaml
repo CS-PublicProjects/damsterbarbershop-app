@@ -13,7 +13,13 @@ appId: nl.damsterbarbershop.app
     id: 'email-input'
 - inputText: 'demo@damsterbarbershop.nl'
 - takeScreenshot: 01-inloggen-email
-- hideKeyboard
+# Alleen op iOS: Maestro stuurt op Android BACK voor hideKeyboard, en zonder open toetsenbord
+# gaat de app dan een scherm terug. Android schuift de knop zelf boven het toetsenbord (adjustResize).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - hideKeyboard
 - tapOn: 'Stuur code'
 - extendedWaitUntil:
     visible: 'Code invoeren'
@@ -26,7 +32,11 @@ appId: nl.damsterbarbershop.app
 - extendedWaitUntil:
     visible: 'Opslaan'
     timeout: 20000
-- hideKeyboard
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - hideKeyboard
 - tapOn: 'Opslaan'
 - extendedWaitUntil:
     visible: 'Niet nu'
