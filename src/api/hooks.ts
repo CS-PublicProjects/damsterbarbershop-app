@@ -79,16 +79,24 @@ export function useUpdateMe() {
   });
 }
 
+/** Een geboekte of vrijgekomen tijd: dagen en tijden op de achtergrond opnieuw laden, zonder erop te wachten. */
+function invalidateAvailability(qc: ReturnType<typeof useQueryClient>): void {
+  void qc.invalidateQueries({ queryKey: ['info', 'dates'] });
+  void qc.invalidateQueries({ queryKey: ['info', 'slots'] });
+}
+
 export function useCreateAppointment() {
   const api = useApi();
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: CreateAppointmentRequest) => api.createAppointment(body),
-    onSuccess: () =>
-      Promise.all([
+    onSuccess: () => {
+      invalidateAvailability(qc);
+      return Promise.all([
         qc.invalidateQueries({ queryKey: qk.appointments }),
         qc.invalidateQueries({ queryKey: qk.me }),
-      ]),
+      ]);
+    },
   });
 }
 
@@ -97,7 +105,10 @@ export function useCancelAppointment() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => api.cancelAppointment(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: qk.appointments }),
+    onSuccess: () => {
+      invalidateAvailability(qc);
+      return qc.invalidateQueries({ queryKey: qk.appointments });
+    },
   });
 }
 

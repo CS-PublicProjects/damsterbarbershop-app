@@ -138,6 +138,26 @@ describe('mutation hooks', () => {
     expect(backend.calls.some((c) => c.method === 'POST' && c.path === '/api/v1/app/appointments')).toBe(true);
   });
 
+  it.each(['create', 'cancel'] as const)(
+    'na %s worden de beschikbare dagen en tijden opnieuw geladen',
+    async (which) => {
+      const { queryClient, backend } = await renderWithProviders(<C />, { signedIn: true });
+      queryClient.setQueryData(qk.dates([7], null), ['2026-12-23']);
+      queryClient.setQueryData(qk.slots([7], 4, '2026-12-23'), ['10:40:00']);
+      queryClient.setQueryData(qk.employees, []);
+      await act(async () => {
+        if (which === 'create') {
+          await mm().create.mutateAsync({ customer_name: 'Kees', employee: 4, customer_desired_tasks: [7], customer_desired_time: '2026-12-23T10:40:00' });
+        } else {
+          await mm().cancel.mutateAsync(backend.state.appointments[0].id);
+        }
+      });
+      expect(queryClient.getQueryState(qk.dates([7], null))?.isInvalidated).toBe(true);
+      expect(queryClient.getQueryState(qk.slots([7], 4, '2026-12-23'))?.isInvalidated).toBe(true);
+      expect(queryClient.getQueryState(qk.employees)?.isInvalidated).toBe(false);
+    },
+  );
+
   it('useCancelAppointment maakt afspraken ongeldig', async () => {
     const { queryClient, backend } = await renderWithProviders(<C />, { signedIn: true });
     const spy = jest.spyOn(queryClient, 'invalidateQueries');
