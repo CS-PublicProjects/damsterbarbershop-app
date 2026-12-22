@@ -26,8 +26,10 @@ coverage/
 # Overig
 .DS_Store
 *.log
-.env*.local
-.superpowers/
+# Expo laadt .env-bestanden bij het bundelen; alleen voorbeelden horen in git.
+.env
+.env.*
+!.env.example
 expo-env.d.ts
 *.tsbuildinfo
 assets/brand/logo.svg

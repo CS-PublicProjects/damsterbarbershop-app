@@ -2,7 +2,7 @@
 
 Checklist voor de eigenaar en de ontwikkelaar (Yassine) om de app in de App Store en Google Play te krijgen. Vink af wat klaar is.
 
-De repo is publiek: er gaat nooit een geheim in git. Geheimen staan in de GitHub-environment `release` (vereiste goedkeurder: de eigenaar of Yassine), lokaal in `secrets/` (staat in `.gitignore`) en in de wachtwoordkluis.
+De repo is publiek: er gaat nooit een geheim in git. Geheimen staan in de GitHub-environment `release` (beveiligd zoals in hoofdstuk 1 staat), lokaal in `secrets/` (staat in `.gitignore`) en in de wachtwoordkluis.
 
 ## 1. Accounts (eigenaar)
 
@@ -10,6 +10,7 @@ De repo is publiek: er gaat nooit een geheim in git. Geheimen staan in de GitHub
 - [ ] Google Play Console ($25). Maak bij voorkeur een organisatieaccount met een D-U-N-S-nummer (gratis via het KvK-nummer).
 - [ ] Wordt het een persoonlijk Play-account? Dan is eerst een gesloten test verplicht: 12 testers gedurende 14 dagen (de eigenaar, Yassine en 10 vaste klanten). Zet die zo vroeg mogelijk klaar.
 - [ ] Yassine wordt Admin in de Play Console.
+- [ ] Environment `release`: required reviewers = eigenaar of Yassine, deployment branches = alleen `main`. Stel dit in (GitHub → Settings → Environments) vóórdat er secrets in gaan; zonder deze instellingen kan elke branch de release-workflow met de store-secrets starten.
 
 ## 2. Apple
 
@@ -39,7 +40,7 @@ De repo is publiek: er gaat nooit een geheim in git. Geheimen staan in de GitHub
 - [ ] Secrets zetten: `ANDROID_UPLOAD_KEYSTORE_B64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`.
 - [ ] Een service-account met toegang tot de app (Release manager): het JSON als base64 in `PLAY_SERVICE_ACCOUNT_JSON_B64`.
 - [ ] **De eerste AAB handmatig uploaden** naar Interne test, want de Play-API kan dat pas daarna. Daarna leidt de lane de versionCode zelf af uit de tracks (hoogste code + 1).
-- [ ] `PLAY_RELEASE_STATUS=draft` blijft staan tot de app gepubliceerd is.
+- [ ] De variabele `PLAY_RELEASE_STATUS` (een variabele van de repo of de environment `release`, geen secret) blijft leeg of `draft` tot de app gepubliceerd is; leeg betekent `draft`. `release.yml` geeft hem door aan de lane; daarna kan hij op `completed`.
 - [ ] Let op: `DAMSTER_UPLOAD_STORE_FILE` moet een absoluut pad zijn. De lane zet het zelf vanuit de gedecodeerde keystore; stel je het handmatig in, gebruik dan een absoluut pad.
 - [ ] Targetniveau API 36 controleren in het buildrapport.
 
@@ -49,7 +50,7 @@ De repo is publiek: er gaat nooit een geheim in git. Geheimen staan in de GitHub
 - [ ] `APP_REVIEW_EMAIL`, `APP_REVIEW_CODE` en `APP_REVIEW_EMPLOYEE_ID` (de verborgen demokapper) staan in `app-secrets`.
 - [ ] De app-functies en de stempelkaart staan aan in Instellingen → App.
 - [ ] `min_version_*` staat op `1.0.0`.
-- [ ] Task 19 is uitgevoerd.
+- [ ] Rooktest tegen de live API: inloggen, boeken met en zonder voorkeur, annuleren, stempelkaart laden.
 
 ## 6. Apppictogram en winkelteksten
 

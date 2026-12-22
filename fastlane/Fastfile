@@ -38,6 +38,19 @@ def decode_to(path, env_name)
   full
 end
 
+# Een releasebuild mag nooit in de demomodus: die praat met de nep-backend in plaats van de API.
+# Expo neemt EXPO_PUBLIC_* over uit de omgeving en uit .env-bestanden, dus beide controleren.
+def refuse_demo!
+  UI.user_error!('EXPO_PUBLIC_DEMO staat aan; een release in de demomodus is niet toegestaan') unless ENV['EXPO_PUBLIC_DEMO'].to_s.strip.empty?
+
+  Dir.glob(File.join(ROOT, '.env{,.*}')).each do |file|
+    next if file.end_with?('.example')
+    next unless File.readlines(file).any? { |line| line =~ /\A\s*(export\s+)?EXPO_PUBLIC_DEMO\s*=\s*['"]?[^'"\s#]/ }
+
+    UI.user_error!("EXPO_PUBLIC_DEMO staat aan in #{File.basename(file)}; een release in de demomodus is niet toegestaan")
+  end
+end
+
 def require_env!(*names)
   missing = names.select { |n| ENV[n].to_s.strip.empty? }
   UI.user_error!("Ontbrekende variabelen / missing env: #{missing.join(', ')}") unless missing.empty?
@@ -67,6 +80,7 @@ end
 platform :android do
   desc 'Bouw een AAB en upload naar de interne test van Google Play'
   lane :internal do
+    refuse_demo!
     require_env!('PLAY_SERVICE_ACCOUNT_JSON_B64', 'ANDROID_UPLOAD_KEYSTORE_PASSWORD',
                  'ANDROID_UPLOAD_KEY_ALIAS', 'ANDROID_UPLOAD_KEY_PASSWORD')
     decode_firebase_files
@@ -123,6 +137,7 @@ end
 platform :ios do
   desc 'Bouw en upload naar TestFlight'
   lane :beta do
+    refuse_demo!
     require_env!('IOS_DIST_CERT_PASSWORD', 'IOS_PROFILE_NAME', 'APPLE_TEAM_ID')
     decode_firebase_files
     setup_ci if ENV['CI']
