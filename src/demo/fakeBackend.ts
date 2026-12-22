@@ -436,6 +436,10 @@ export function createFakeBackend(seed: Partial<FakeState> = {}): FakeBackend {
         }
         sessions += 1;
         state.token = `fake-token-${sessions}`;
+        // Zoals de echte API: het account is dat van het e-mailadres waarmee is ingelogd.
+        if (typeof b.email === 'string' && b.email.trim() !== '') {
+          state.customer = { ...state.customer, email: b.email.trim().toLowerCase() };
+        }
         return json({ token: state.token, customer: state.customer });
       }
       case 'POST /app/auth/logout':

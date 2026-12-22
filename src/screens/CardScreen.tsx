@@ -71,6 +71,7 @@ export default function CardScreen() {
 
   return (
     <Screen
+      title="Kaart & meer"
       refreshing={loyalty.isRefetching}
       onRefresh={() => {
         void loyalty.refetch();

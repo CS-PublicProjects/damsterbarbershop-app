@@ -83,7 +83,7 @@ export default function NotificationSettingsScreen() {
   }
 
   return (
-    <Screen>
+    <Screen title="Meldingen" back="Kaart & meer">
       {permission === 'denied' ? (
         <View style={styles.group}>
           <Text style={styles.text}>Meldingen staan uit op je telefoon.</Text>

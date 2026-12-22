@@ -38,6 +38,13 @@ const book = (api: Api, time = '2026-12-23T10:40:00', employee: number | null = 
   });
 
 describe('createFakeBackend', () => {
+  it('verify zet het account op het e-mailadres waarmee is ingelogd (demo-seed)', async () => {
+    const { api } = setup({ ...demoSeed(TODAY) }, false);
+    const ok = await api.verifyCode('  Demo@DamsterBarbershop.nl ', FAKE_CODE);
+    expect(ok.customer.email).toBe('demo@damsterbarbershop.nl');
+    expect((await api.getMe()).email).toBe('demo@damsterbarbershop.nl');
+  });
+
   it('verify accepteert alleen 123456', async () => {
     const { backend, api } = setup(undefined, false);
 

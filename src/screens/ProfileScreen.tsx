@@ -42,7 +42,7 @@ export default function ProfileScreen() {
 
   return (
     <KeyboardForm>
-      <Screen>
+      <Screen title="Profiel" back="Kaart & meer">
         <View testID="form-error-wrap">
           {errors.form ? (
             <View testID="form-error">

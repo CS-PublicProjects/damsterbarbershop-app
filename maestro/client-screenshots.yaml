@@ -105,6 +105,7 @@ appId: nl.damsterbarbershop.app
     visible:
       id: 'message-title'
     timeout: 20000
+- waitForAnimationToEnd
 - takeScreenshot: 12-berichten
 - tapOn:
     id: 'tab-kaart'
@@ -112,6 +113,7 @@ appId: nl.damsterbarbershop.app
 - extendedWaitUntil:
     visible: 'Telefoonnummer'
     timeout: 20000
+- waitForAnimationToEnd
 - takeScreenshot: 13-profiel
 - tapOn:
     id: 'tab-kaart'
@@ -119,4 +121,5 @@ appId: nl.damsterbarbershop.app
 - extendedWaitUntil:
     visible: 'Herinnering voor je afspraak'
     timeout: 20000
+- waitForAnimationToEnd
 - takeScreenshot: 14-meldingen

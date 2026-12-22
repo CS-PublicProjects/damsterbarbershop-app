@@ -79,6 +79,9 @@ describe('BookingScreen', () => {
     );
     expect(await screen.findByText('€32,50')).toBeOnTheScreen();
     expect(screen.getByText('Aanbieding: €28,50 (Ochtendknip)')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Knippen' }).props.accessibilityHint).toBe(
+      'Aanbieding: €28,50 (Ochtendknip)',
+    );
   });
 
   it('doorloopt alle stappen en boekt met de gekozen naam', async () => {

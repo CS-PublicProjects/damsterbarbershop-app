@@ -81,7 +81,7 @@ export function demoSeed(at: Date, scenario: string | undefined = process.env.EX
 
   return {
     customer: {
-      email: 'daan@example.nl',
+      email: 'klant@example.nl',
       name: 'Daan de Vries',
       phone_number: '0612345678',
       known_names: ['Daan de Vries', 'Sem de Vries'],

@@ -14,6 +14,8 @@ export default function MessagesScreen() {
 
   return (
     <Screen
+      title="Berichten"
+      back="Kaart & meer"
       refreshing={messages.isRefetching}
       onRefresh={() => {
         void messages.refetch();

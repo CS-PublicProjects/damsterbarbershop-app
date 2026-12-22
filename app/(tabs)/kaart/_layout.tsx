@@ -1,21 +1,7 @@
 import { Stack } from 'expo-router';
-import { colors, fonts } from '../../../src/theme/tokens';
+import { colors } from '../../../src/theme/tokens';
 
+// Geen native kop: titel en terugknop staan in het scherm zelf, zoals bij de andere tabs.
 export default function KaartLayout() {
-  return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: colors.zwart },
-        headerTintColor: colors.licht,
-        headerTitleStyle: { fontFamily: fonts.kop, fontSize: 32 },
-        headerShadowVisible: false,
-        contentStyle: { backgroundColor: colors.zwart },
-      }}
-    >
-      <Stack.Screen name="index" options={{ title: 'Kaart & meer' }} />
-      <Stack.Screen name="berichten" options={{ title: 'Berichten' }} />
-      <Stack.Screen name="profiel" options={{ title: 'Profiel' }} />
-      <Stack.Screen name="meldingen" options={{ title: 'Meldingen' }} />
-    </Stack>
-  );
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.zwart } }} />;
 }

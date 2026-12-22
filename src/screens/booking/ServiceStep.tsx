@@ -31,6 +31,7 @@ export function ServiceStep({ groups, selected, employeeId, offers, now, onToggl
                 testID={`service-${s.id}`}
                 accessibilityRole="button"
                 accessibilityLabel={s.name}
+                accessibilityHint={hint ?? undefined}
                 accessibilityState={{ selected: on }}
                 onPress={() => onToggle(s.id)}
               >
