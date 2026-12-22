@@ -4,6 +4,284 @@
  */
 
 export interface paths {
+    "/api/v1/app-customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** App-klanten zoeken op e-mail en naam (maximaal 50) */
+        get: operations["search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app-customers/by-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** App-klant opzoeken op e-mailadres */
+        get: operations["byEmail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app-customers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** App-klant wissen op verzoek via de zaak */
+        delete: operations["delete_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app-messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Verstuurde berichten, nieuwste eerst, maximaal 100 (beheer) */
+        get: operations["list_2"];
+        put?: never;
+        /** Bericht versturen (beheer) */
+        post: operations["send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** App-instellingen (beheer) */
+        get: operations["get_2"];
+        /** App-instellingen wijzigen (beheer) */
+        put: operations["update_3"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/appointments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mijn afspraken (app) */
+        get: operations["list_1"];
+        put?: never;
+        /** Een afspraak boeken met het account van de app */
+        post: operations["book"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/appointments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Een afspraak annuleren tot de annuleergrens (app) */
+        delete: operations["cancel"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Inlogcode aanvragen (publiek) */
+        post: operations["requestCode"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Uitloggen op dit toestel (app) */
+        post: operations["logout_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/auth/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Code controleren en inloggen (publiek) */
+        post: operations["verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Publieke app-config (publiek) */
+        get: operations["get_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Toestel registreren voor meldingen (app) */
+        put: operations["register"];
+        post?: never;
+        /** Toestel afmelden voor meldingen (app) */
+        delete: operations["remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/loyalty": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mijn stempelkaart (app) */
+        get: operations["get_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mijn account (app) */
+        get: operations["get_1"];
+        /** Mijn profiel en meldingsvoorkeuren wijzigen (app) */
+        put: operations["update_2"];
+        post?: never;
+        /** Mijn account verwijderen (app) */
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Berichten van de laatste 90 dagen (app) */
+        get: operations["messages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/app/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lopende aanbiedingen (app) */
+        get: operations["list_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/appointments": {
         parameters: {
             query?: never;
@@ -63,6 +341,22 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["revokeAppointment"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/appointments/{appointmentId}/delay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["delay"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -276,6 +570,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/customers/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** E-mailadres van een klant corrigeren, met samenvoegen van twee app-accounts */
+        put: operations["correct"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/employee-service-prices": {
         parameters: {
             query?: never;
@@ -301,7 +612,7 @@ export interface paths {
         };
         get: operations["getAll_1"];
         put?: never;
-        post: operations["create"];
+        post: operations["create_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -316,7 +627,7 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getById"];
-        put: operations["update"];
+        put: operations["update_1"];
         post?: never;
         delete: operations["delete"];
         options?: never;
@@ -404,6 +715,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/info/employees/{id}/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getEmployeeAvatar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/info/opening": {
         parameters: {
             query?: never;
@@ -466,6 +793,91 @@ export interface paths {
         get: operations["getAvailableTimeSlotsByDate"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/cards/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Logboek van de kaart, nieuwste eerst */
+        get: operations["events"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/cards/{id}/redeem": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Volle kaart verzilveren */
+        post: operations["redeem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/cards/{id}/stamps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stempel(s) zetten */
+        post: operations["stamp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/cards/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Laatste actie op de kaart ongedaan maken */
+        post: operations["undo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loyalty/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Kaart scannen en de afspraken van vandaag inchecken */
+        post: operations["scan"];
         delete?: never;
         options?: never;
         head?: never;
@@ -587,6 +999,59 @@ export interface paths {
         get: operations["stats"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Aanbiedingen, nieuwste eerst (beheer) */
+        get: operations["list"];
+        put?: never;
+        /** Aanbieding maken (beheer) */
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Eén aanbieding (beheer) */
+        get: operations["get"];
+        /** Aanbieding wijzigen (beheer) */
+        put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offers/{id}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aanbieding beëindigen (beheer) */
+        post: operations["end"];
         delete?: never;
         options?: never;
         head?: never;
@@ -958,186 +1423,232 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/app/auth/code": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["appRequestCode"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/auth/verify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["appVerifyCode"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/auth/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["appLogout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/config": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["appGetConfig"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["appGetMe"];
-        put: operations["appUpdateMe"];
-        post?: never;
-        delete: operations["appDeleteMe"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/device": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["appPutDevice"];
-        post?: never;
-        delete: operations["appDeleteDevice"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/appointments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["appGetAppointments"];
-        put?: never;
-        post: operations["appCreateAppointment"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/appointments/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["appCancelAppointment"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/loyalty": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["appGetLoyalty"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/offers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["appGetOffers"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/app/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["appGetMessages"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AppAppointment: {
+            can_cancel?: boolean;
+            /** Format: date-time */
+            cancel_deadline?: string;
+            checked_in?: boolean;
+            customer_name?: string;
+            /** Format: int32 */
+            delay_minutes?: number;
+            employee?: components["schemas"]["AppEmployeeDto"];
+            /** Format: date-time */
+            end_time?: string;
+            /** Format: date-time */
+            expected_time?: string;
+            /** Format: int64 */
+            id?: number;
+            loyalty_redeemed?: boolean;
+            offer?: components["schemas"]["AppOfferRefDto"];
+            services?: components["schemas"]["AppServiceLineDto"][];
+            /** @enum {string} */
+            source?: "SITE" | "APP" | "ADMIN";
+            /** Format: date-time */
+            time?: string;
+            /** Format: int32 */
+            total_price_in_cents?: number;
+        };
+        AppAppointments: {
+            cancelled?: components["schemas"]["AppCancelledAppointment"][];
+            past?: components["schemas"]["AppAppointment"][];
+            upcoming?: components["schemas"]["AppAppointment"][];
+        };
+        AppBookingRequestDto: {
+            customer_desired_tasks?: number[];
+            /** Format: date-time */
+            customer_desired_time?: string;
+            customer_name?: string;
+            /** Format: int64 */
+            employee?: number;
+        };
+        AppCancelledAppointment: {
+            /** Format: int64 */
+            appointment_id?: number;
+            by_customer?: boolean;
+            /** Format: date-time */
+            cancelled_at?: string;
+            employee_name?: string;
+            services?: string;
+            /** Format: date-time */
+            time?: string;
+        };
+        AppCodeRequestDto: {
+            email?: string;
+        };
+        AppConfig: {
+            /** Format: int32 */
+            cancel_hours?: number;
+            loyalty_enabled?: boolean;
+            loyalty_reward_text?: string;
+            /** Format: int32 */
+            loyalty_stamps_required?: number;
+            min_version_android?: string;
+            min_version_ios?: string;
+            /** Format: int32 */
+            reminder_minutes?: number;
+            shop_phone?: string;
+        };
+        AppCustomer: {
+            email?: string;
+            known_names?: string[];
+            name?: string;
+            notifications?: components["schemas"]["AppNotifications"];
+            phone_number?: string;
+            /** Format: date-time */
+            promotions_consent_at?: string;
+        };
+        AppCustomerAdmin: {
+            card?: components["schemas"]["LoyaltyCard"];
+            /** Format: date-time */
+            created_at?: string;
+            /** Format: int64 */
+            devices?: number;
+            email?: string;
+            /** Format: int64 */
+            id?: number;
+            /** Format: date-time */
+            last_seen_at?: string;
+            name?: string;
+            phone_number?: string;
+        };
+        AppDeviceRequestDto: {
+            platform?: string;
+            token?: string;
+        };
+        AppEmployeeDto: {
+            avatar_url?: string;
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+        };
+        AppLogin: {
+            customer?: components["schemas"]["AppCustomer"];
+            token?: string;
+        };
+        AppLoyalty: {
+            enabled?: boolean;
+            full?: boolean;
+            qr_payload?: string;
+            reward_text?: string;
+            /** Format: int32 */
+            stamps?: number;
+            /** Format: int32 */
+            stamps_required?: number;
+        };
+        AppMessage: {
+            body?: string;
+            /** Format: int64 */
+            id?: number;
+            image_url?: string;
+            /** @enum {string} */
+            kind?: "OFFER" | "MESSAGE";
+            /** Format: int64 */
+            offer_id?: number;
+            /** Format: date-time */
+            sent_at?: string;
+            title?: string;
+        };
+        AppMessageAdmin: {
+            body?: string;
+            /** Format: int64 */
+            id?: number;
+            image_url?: string;
+            /** @enum {string} */
+            kind?: "OFFER" | "MESSAGE";
+            /** Format: int64 */
+            offer_id?: number;
+            /** Format: int32 */
+            recipients_count?: number;
+            /** Format: date-time */
+            sent_at?: string;
+            title?: string;
+        };
+        AppMessageRequest: {
+            body?: string;
+            image_url?: string;
+            title?: string;
+        };
+        AppNotifications: {
+            loyalty?: boolean;
+            promotions?: boolean;
+            reminder?: boolean;
+        };
+        AppOffer: {
+            body?: string;
+            /** Format: date-time */
+            bookable_until?: string;
+            employee_ids?: number[];
+            /** Format: int64 */
+            id?: number;
+            image_url?: string;
+            items?: components["schemas"]["AppOfferItem"][];
+            title?: string;
+            /** Format: date-time */
+            valid_from?: string;
+            /** Format: date-time */
+            valid_until?: string;
+        };
+        AppOfferItem: {
+            /** Format: int32 */
+            discount_in_cents?: number;
+            /** Format: int32 */
+            price_in_cents?: number;
+            /** Format: int64 */
+            task_id?: number;
+            task_name?: string;
+        };
+        AppOfferRefDto: {
+            /** Format: int64 */
+            id?: number;
+            title?: string;
+        };
+        AppProfileRequestDto: {
+            name?: string;
+            notifications?: components["schemas"]["Notifications"];
+            phone_number?: string;
+        };
+        AppServiceLineDto: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            /** Format: int32 */
+            price_in_cents?: number;
+            /** Format: int32 */
+            regular_price_in_cents?: number;
+        };
+        AppSettings: {
+            /** Format: int32 */
+            cancel_hours?: number;
+            loyalty_enabled?: boolean;
+            min_version_android?: string;
+            min_version_ios?: string;
+            /** Format: int32 */
+            reminder_minutes?: number;
+            reward_text?: string;
+            /** Format: int32 */
+            stamps_required?: number;
+        };
+        AppSettingsRequestDto: {
+            /** Format: int32 */
+            cancel_hours?: number;
+            loyalty_enabled?: boolean;
+            min_version_android?: string;
+            min_version_ios?: string;
+            /** Format: int32 */
+            reminder_minutes?: number;
+            reward_text?: string;
+            /** Format: int32 */
+            stamps_required?: number;
+        };
+        AppVerifyRequestDto: {
+            code?: string;
+            device_name?: string;
+            email?: string;
+        };
         AppointmentRequestDto: {
             customer_desired_tasks?: number[];
             /** Format: date-time */
@@ -1151,15 +1662,25 @@ export interface components {
         };
         AppointmentResponseDto: {
             appointment_tasks?: components["schemas"]["AppointmentTaskLineDto"][];
+            /** Format: date-time */
+            checked_in_at?: string;
             customer_desired_tasks?: components["schemas"]["TaskResponseDto"][];
             /** Format: date-time */
             customer_desired_time?: string;
             customer_email?: string;
             customer_name?: string;
             customer_phone_number?: string;
+            /** Format: int32 */
+            delay_minutes?: number;
             employee_name?: string;
+            has_app?: boolean;
             /** Format: int64 */
             id?: number;
+            loyalty_redeemed?: boolean;
+            /** Format: int64 */
+            offer_id?: number;
+            /** @enum {string} */
+            source?: "SITE" | "APP" | "ADMIN";
             user?: components["schemas"]["UserResponseDto"];
         };
         AppointmentTaskLineDto: {
@@ -1310,6 +1831,31 @@ export interface components {
             /** Format: int32 */
             totalRevenueInCents?: number;
         };
+        DelayNoticeDto: {
+            /** Format: int64 */
+            appointment_id?: number;
+            customer_name?: string;
+            has_app?: boolean;
+            phone_number?: string;
+        };
+        DelayRequestDto: {
+            apply_to_following?: boolean;
+            /** Format: int32 */
+            minutes?: number;
+        };
+        DelayResponseDto: {
+            notified?: components["schemas"]["DelayNoticeDto"][];
+        };
+        EmailCorrection: {
+            account_moved?: boolean;
+            /** Format: int32 */
+            appointments_updated?: number;
+            cards_merged?: boolean;
+        };
+        EmailCorrectionRequestDto: {
+            new_email?: string;
+            old_email?: string;
+        };
         EmployeeReportLineDto: {
             /** Format: int32 */
             appointmentCount?: number;
@@ -1365,6 +1911,59 @@ export interface components {
             email?: string;
             password?: string;
         };
+        LoyaltyCard: {
+            customer_name?: string;
+            email?: string;
+            enabled?: boolean;
+            full?: boolean;
+            /** Format: int64 */
+            id?: number;
+            reward_text?: string;
+            /** Format: int32 */
+            stamps?: number;
+            /** Format: int32 */
+            stamps_required?: number;
+        };
+        LoyaltyEvent: {
+            /** Format: int64 */
+            appointment_id?: number;
+            /** Format: date-time */
+            at?: string;
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            type?: "STAMP" | "REDEEM" | "UNDO" | "MERGE";
+            undone?: boolean;
+            user_name?: string;
+        };
+        LoyaltyRedeemRequestDto: {
+            /** Format: int64 */
+            appointment_id?: number;
+            without_appointment?: boolean;
+        };
+        LoyaltyScan: {
+            card?: components["schemas"]["LoyaltyCard"];
+            today_appointments?: components["schemas"]["LoyaltyTodayAppointmentDto"][];
+            warning?: string;
+        };
+        LoyaltyScanRequestDto: {
+            qr_payload?: string;
+        };
+        LoyaltyStampRequestDto: {
+            appointment_ids?: number[];
+        };
+        LoyaltyTodayAppointmentDto: {
+            checked_in?: boolean;
+            customer_name?: string;
+            employee_name?: string;
+            /** Format: int64 */
+            id?: number;
+            loyalty_redeemed?: boolean;
+            services?: string[];
+            stamped?: boolean;
+            /** Format: date-time */
+            time?: string;
+        };
         ManualEntryRequestDto: {
             /** Format: int32 */
             amount_in_cents?: number;
@@ -1389,8 +1988,14 @@ export interface components {
             btwPercentage?: number;
             employeeLines?: components["schemas"]["EmployeeReportLineDto"][];
             /** Format: int32 */
+            loyaltyRedemptionsCount?: number;
+            /** Format: int32 */
+            loyaltyRedemptionsWithoutAppointmentCount?: number;
+            /** Format: int32 */
             month?: number;
             monthName?: string;
+            /** Format: int32 */
+            offerBookingsCount?: number;
             /** Format: int32 */
             totalAppointments?: number;
             /** Format: int32 */
@@ -1403,6 +2008,58 @@ export interface components {
             workingDays?: number;
             /** Format: int32 */
             year?: number;
+        };
+        Notifications: {
+            loyalty?: boolean;
+            promotions?: boolean;
+            reminder?: boolean;
+        };
+        OfferAdmin: {
+            body?: string;
+            /** Format: date-time */
+            bookable_until?: string;
+            /** Format: int64 */
+            booked_count?: number;
+            employee_ids?: number[];
+            /** Format: date-time */
+            ended_at?: string;
+            /** Format: int64 */
+            id?: number;
+            image_url?: string;
+            items?: components["schemas"]["OfferItem"][];
+            /** Format: date-time */
+            notified_at?: string;
+            /** Format: int32 */
+            notified_count?: number;
+            /** @enum {string} */
+            status?: "ACTIVE" | "ENDED";
+            title?: string;
+            /** Format: date-time */
+            valid_from?: string;
+            /** Format: date-time */
+            valid_until?: string;
+        };
+        OfferItem: {
+            /** Format: int32 */
+            discount_in_cents?: number;
+            /** Format: int32 */
+            price_in_cents?: number;
+            /** Format: int64 */
+            task_id?: number;
+        };
+        OfferRequest: {
+            body?: string;
+            /** Format: date-time */
+            bookable_until?: string;
+            employee_ids?: number[];
+            image_url?: string;
+            items?: components["schemas"]["OfferItem"][];
+            notify?: boolean;
+            title?: string;
+            /** Format: date-time */
+            valid_from?: string;
+            /** Format: date-time */
+            valid_until?: string;
         };
         OmissionRequestDto: {
             /** Format: time-local */
@@ -1589,7 +2246,7 @@ export interface components {
             revoked_by_name?: string;
             services?: string;
             /** @enum {string} */
-            source?: "BULK" | "SINGLE";
+            source?: "BULK" | "SINGLE" | "CUSTOMER";
             /** Format: int32 */
             total_price_in_cents?: number;
         };
@@ -1746,149 +2403,6 @@ export interface components {
             id?: number;
             last_name?: string;
         };
-        NotificationPrefs: {
-            reminder: boolean;
-            loyalty: boolean;
-            promotions: boolean;
-        };
-        AppCustomer: {
-            email: string;
-            name: string | null;
-            phone_number: string | null;
-            known_names: string[];
-            notifications: components["schemas"]["NotificationPrefs"];
-            promotions_consent_at: string | null;
-        };
-        CodeRequest: {
-            email: string;
-        };
-        VerifyRequest: {
-            email: string;
-            code: string;
-            device_name?: string;
-        };
-        VerifyResponse: {
-            token: string;
-            customer: components["schemas"]["AppCustomer"];
-        };
-        AppConfig: {
-            min_version_ios: string;
-            min_version_android: string;
-            cancel_hours: number;
-            reminder_minutes: number;
-            loyalty_enabled: boolean;
-            loyalty_stamps_required: number;
-            loyalty_reward_text: string;
-            shop_phone: string;
-        };
-        UpdateMeRequest: {
-            name: string;
-            phone_number: string;
-            notifications: components["schemas"]["NotificationPrefs"];
-        };
-        DeviceRequest: {
-            /** @enum {string} */
-            platform: "IOS" | "ANDROID";
-            token: string;
-        };
-        AppEmployee: {
-            id: number;
-            name: string;
-            avatar_url: string | null;
-        };
-        AppService: {
-            id: number;
-            name: string;
-            price_in_cents: number;
-            regular_price_in_cents: number | null;
-        };
-        AppOfferRef: {
-            id: number;
-            title: string;
-        };
-        AppAppointment: {
-            id: number;
-            /** Format: date-time */
-            time: string;
-            /** Format: date-time */
-            end_time: string;
-            employee: components["schemas"]["AppEmployee"];
-            customer_name: string;
-            services: components["schemas"]["AppService"][];
-            total_price_in_cents: number;
-            offer: components["schemas"]["AppOfferRef"] | null;
-            /** @enum {string} */
-            source: "APP" | "SITE" | "ADMIN";
-            can_cancel: boolean;
-            /** Format: date-time */
-            cancel_deadline: string;
-            delay_minutes: number | null;
-            /** Format: date-time */
-            expected_time: string | null;
-            checked_in: boolean;
-            loyalty_redeemed: boolean;
-        };
-        CancelledAppointment: {
-            appointment_id: number;
-            /** Format: date-time */
-            time: string;
-            employee_name: string;
-            services: string;
-            /** Format: date-time */
-            cancelled_at: string;
-            by_customer: boolean;
-        };
-        AppAppointmentsResponse: {
-            upcoming: components["schemas"]["AppAppointment"][];
-            past: components["schemas"]["AppAppointment"][];
-            cancelled: components["schemas"]["CancelledAppointment"][];
-        };
-        CreateAppointmentRequest: {
-            customer_name: string;
-            employee: number | null;
-            customer_desired_tasks: number[];
-            /** Format: date-time */
-            customer_desired_time: string;
-        };
-        Loyalty: {
-            enabled: boolean;
-            qr_payload: string;
-            stamps: number;
-            stamps_required: number;
-            reward_text: string;
-            full: boolean;
-        };
-        OfferItem: {
-            task_id: number;
-            task_name: string;
-            price_in_cents: number | null;
-            discount_in_cents: number | null;
-        };
-        Offer: {
-            id: number;
-            title: string;
-            body: string;
-            image_url: string | null;
-            /** Format: date-time */
-            valid_from: string;
-            /** Format: date-time */
-            valid_until: string;
-            /** Format: date-time */
-            bookable_until: string;
-            employee_ids: number[] | null;
-            items: components["schemas"]["OfferItem"][];
-        };
-        AppMessage: {
-            id: number;
-            /** @enum {string} */
-            kind: "OFFER" | "MESSAGE";
-            title: string;
-            body: string;
-            image_url: string | null;
-            /** Format: date-time */
-            sent_at: string;
-            offer_id: number | null;
-        };
     };
     responses: never;
     parameters: never;
@@ -1898,6 +2412,468 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    search: {
+        parameters: {
+            query?: {
+                query?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppCustomerAdmin"][];
+                };
+            };
+        };
+    };
+    byEmail: {
+        parameters: {
+            query: {
+                email: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppCustomerAdmin"];
+                };
+            };
+        };
+    };
+    delete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMessageAdmin"][];
+                };
+            };
+        };
+    };
+    send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppMessageRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMessageAdmin"];
+                };
+            };
+        };
+    };
+    get_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppSettings"];
+                };
+            };
+        };
+    };
+    update_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppSettingsRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppSettings"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppAppointments"];
+                };
+            };
+        };
+    };
+    book: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppBookingRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppAppointment"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    requestCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppCodeRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    logout_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppVerifyRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppLogin"];
+                };
+            };
+        };
+    };
+    get_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppConfig"];
+                };
+            };
+        };
+    };
+    register: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppDeviceRequestDto"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppLoyalty"];
+                };
+            };
+        };
+    };
+    get_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppCustomer"];
+                };
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppProfileRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppCustomer"];
+                };
+            };
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    messages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppMessage"][];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppOffer"][];
+                };
+            };
+        };
+    };
     getUpcoming: {
         parameters: {
             query: {
@@ -1975,6 +2951,8 @@ export interface operations {
             query?: {
                 page?: number;
                 size?: number;
+                source?: "BULK" | "SINGLE" | "CUSTOMER";
+                since?: string;
             };
             header?: never;
             path?: never;
@@ -2012,6 +2990,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    delay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointmentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DelayRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DelayResponseDto"];
+                };
             };
         };
     };
@@ -2391,6 +3395,30 @@ export interface operations {
             };
         };
     };
+    correct: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailCorrectionRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmailCorrection"];
+                };
+            };
+        };
+    };
     getMatrix: {
         parameters: {
             query?: never;
@@ -2474,7 +3502,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2520,7 +3548,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    update_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2678,6 +3706,28 @@ export interface operations {
             };
         };
     };
+    getEmployeeAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+        };
+    };
     getOpeningHours: {
         parameters: {
             query?: never;
@@ -2762,6 +3812,126 @@ export interface operations {
                 };
                 content: {
                     "application/json": string[];
+                };
+            };
+        };
+    };
+    events: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyEvent"][];
+                };
+            };
+        };
+    };
+    redeem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoyaltyRedeemRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyCard"];
+                };
+            };
+        };
+    };
+    stamp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoyaltyStampRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyCard"];
+                };
+            };
+        };
+    };
+    undo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyCard"];
+                };
+            };
+        };
+    };
+    scan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoyaltyScanRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyScan"];
                 };
             };
         };
@@ -2936,6 +4106,122 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UnsubscribeStatsDto"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferAdmin"][];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferAdmin"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferAdmin"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfferRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferAdmin"];
+                };
+            };
+        };
+    };
+    end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferAdmin"];
                 };
             };
         };
@@ -3771,523 +5057,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-        };
-    };
-    appRequestCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CodeRequest"];
-            };
-        };
-        responses: {
-            /** @description Code verstuurd */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Fout */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appVerifyCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VerifyRequest"];
-            };
-        };
-        responses: {
-            /** @description Ingelogd */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VerifyResponse"];
-                };
-            };
-            /** @description Fout */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appLogout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Uitgelogd */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appGetConfig: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Config */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppConfig"];
-                };
-            };
-        };
-    };
-    appGetMe: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Klant */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppCustomer"];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appUpdateMe: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMeRequest"];
-            };
-        };
-        responses: {
-            /** @description Klant */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppCustomer"];
-                };
-            };
-            /** @description Fout */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appDeleteMe: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Account gewist */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appPutDevice: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeviceRequest"];
-            };
-        };
-        responses: {
-            /** @description Opgeslagen */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Fout */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appDeleteDevice: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Verwijderd */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appGetAppointments: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Afspraken */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppAppointmentsResponse"];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appCreateAppointment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAppointmentRequest"];
-            };
-        };
-        responses: {
-            /** @description Aangemaakt */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppAppointment"];
-                };
-            };
-            /** @description Fout */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appCancelAppointment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Geannuleerd */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-            /** @description Fout */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appGetLoyalty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Stempelkaart */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Loyalty"];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appGetOffers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Aanbiedingen */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Offer"][];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
-            };
-        };
-    };
-    appGetMessages: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Berichten */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppMessage"][];
-                };
-            };
-            /** @description Fout */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProblemDetail"];
-                };
             };
         };
     };

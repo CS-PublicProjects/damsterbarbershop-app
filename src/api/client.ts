@@ -1,6 +1,6 @@
 import createClient, { type Middleware } from 'openapi-fetch';
 import { toApiError } from './errors';
-import type { paths } from './schema.generated';
+import type { components, paths } from './schema.generated';
 import type {
   AppAppointment,
   AppAppointmentsResponse,
@@ -22,6 +22,8 @@ export type ApiOptions = {
   getToken: () => Promise<string | null>;
   onUnauthenticated: () => void;
 };
+
+type Schemas = components['schemas'];
 
 export interface Api {
   requestCode(email: string): Promise<void>;
@@ -112,7 +114,12 @@ export function createApi(o: ApiOptions): Api {
     getAppointments: () =>
       run(() => client.GET('/api/v1/app/appointments')) as Promise<AppAppointmentsResponse>,
     createAppointment: (body) =>
-      run(() => client.POST('/api/v1/app/appointments', { body })) as Promise<AppAppointment>,
+      // Het contract eist `employee: null` voor "geen voorkeur"; springdoc kent geen null.
+      run(() =>
+        client.POST('/api/v1/app/appointments', {
+          body: body as unknown as Schemas['AppBookingRequestDto'],
+        }),
+      ) as Promise<AppAppointment>,
     cancelAppointment: (id) =>
       run(() => client.DELETE('/api/v1/app/appointments/{id}', idParam(id))).then(() => undefined),
     getLoyalty: () => run(() => client.GET('/api/v1/app/loyalty')) as Promise<Loyalty>,

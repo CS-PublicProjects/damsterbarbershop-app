@@ -14,6 +14,479 @@
     "cookieAuth" : [ ]
   } ],
   "paths" : {
+    "/api/v1/app-customers" : {
+      "get" : {
+        "operationId" : "search",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppCustomerAdmin"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-klanten zoeken op e-mail en naam (maximaal 50)",
+        "tags" : [ "app-customer-admin-controller" ]
+      }
+    },
+    "/api/v1/app-customers/by-email" : {
+      "get" : {
+        "operationId" : "byEmail",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "email",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppCustomerAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-klant opzoeken op e-mailadres",
+        "tags" : [ "app-customer-admin-controller" ]
+      }
+    },
+    "/api/v1/app-customers/{id}" : {
+      "delete" : {
+        "operationId" : "delete_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "App-klant wissen op verzoek via de zaak",
+        "tags" : [ "app-customer-admin-controller" ]
+      }
+    },
+    "/api/v1/app-messages" : {
+      "get" : {
+        "operationId" : "list_2",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppMessageAdmin"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Verstuurde berichten, nieuwste eerst, maximaal 100 (beheer)",
+        "tags" : [ "app-message-controller" ]
+      },
+      "post" : {
+        "operationId" : "send",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppMessageRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppMessageAdmin"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Bericht versturen (beheer)",
+        "tags" : [ "app-message-controller" ]
+      }
+    },
+    "/api/v1/app-settings" : {
+      "get" : {
+        "operationId" : "get_2",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppSettings"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-instellingen (beheer)",
+        "tags" : [ "app-settings-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_3",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppSettingsRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppSettings"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-instellingen wijzigen (beheer)",
+        "tags" : [ "app-settings-controller" ]
+      }
+    },
+    "/api/v1/app/appointments" : {
+      "get" : {
+        "operationId" : "list_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppAppointments"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn afspraken (app)",
+        "tags" : [ "app-appointment-controller" ]
+      },
+      "post" : {
+        "operationId" : "book",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppBookingRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppAppointment"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Een afspraak boeken met het account van de app",
+        "tags" : [ "app-appointment-controller" ]
+      }
+    },
+    "/api/v1/app/appointments/{id}" : {
+      "delete" : {
+        "operationId" : "cancel",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Een afspraak annuleren tot de annuleergrens (app)",
+        "tags" : [ "app-appointment-controller" ]
+      }
+    },
+    "/api/v1/app/auth/code" : {
+      "post" : {
+        "operationId" : "requestCode",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppCodeRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Accepted"
+          }
+        },
+        "summary" : "Inlogcode aanvragen (publiek)",
+        "tags" : [ "app-auth-controller" ]
+      }
+    },
+    "/api/v1/app/auth/logout" : {
+      "post" : {
+        "operationId" : "logout_1",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Uitloggen op dit toestel (app)",
+        "tags" : [ "app-auth-controller" ]
+      }
+    },
+    "/api/v1/app/auth/verify" : {
+      "post" : {
+        "operationId" : "verify",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppVerifyRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppLogin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Code controleren en inloggen (publiek)",
+        "tags" : [ "app-auth-controller" ]
+      }
+    },
+    "/api/v1/app/config" : {
+      "get" : {
+        "operationId" : "get_4",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppConfig"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Publieke app-config (publiek)",
+        "tags" : [ "app-config-controller" ]
+      }
+    },
+    "/api/v1/app/device" : {
+      "delete" : {
+        "operationId" : "remove",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Toestel afmelden voor meldingen (app)",
+        "tags" : [ "app-device-controller" ]
+      },
+      "put" : {
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppDeviceRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Toestel registreren voor meldingen (app)",
+        "tags" : [ "app-device-controller" ]
+      }
+    },
+    "/api/v1/app/loyalty" : {
+      "get" : {
+        "operationId" : "get_3",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppLoyalty"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn stempelkaart (app)",
+        "tags" : [ "app-loyalty-controller" ]
+      }
+    },
+    "/api/v1/app/me" : {
+      "delete" : {
+        "operationId" : "delete_1",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Mijn account verwijderen (app)",
+        "tags" : [ "app-me-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppCustomer"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn account (app)",
+        "tags" : [ "app-me-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppProfileRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppCustomer"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn profiel en meldingsvoorkeuren wijzigen (app)",
+        "tags" : [ "app-me-controller" ]
+      }
+    },
+    "/api/v1/app/messages" : {
+      "get" : {
+        "operationId" : "messages",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppMessage"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Berichten van de laatste 90 dagen (app)",
+        "tags" : [ "app-offer-controller" ]
+      }
+    },
+    "/api/v1/app/offers" : {
+      "get" : {
+        "operationId" : "list_3",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppOffer"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Lopende aanbiedingen (app)",
+        "tags" : [ "app-offer-controller" ]
+      }
+    },
     "/api/v1/appointments" : {
       "get" : {
         "operationId" : "getUpcoming",
@@ -136,6 +609,22 @@
             "format" : "int32",
             "default" : 25
           }
+        }, {
+          "in" : "query",
+          "name" : "source",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "BULK", "SINGLE", "CUSTOMER" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "since",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
         } ],
         "responses" : {
           "200" : {
@@ -175,6 +664,43 @@
         "responses" : {
           "204" : {
             "description" : "No Content"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      }
+    },
+    "/api/v1/appointments/{appointmentId}/delay" : {
+      "post" : {
+        "operationId" : "delay",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "appointmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DelayRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DelayResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
           }
         },
         "tags" : [ "appointment-controller" ]
@@ -622,6 +1148,35 @@
         "tags" : [ "customer-controller" ]
       }
     },
+    "/api/v1/customers/email" : {
+      "put" : {
+        "operationId" : "correct",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmailCorrectionRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmailCorrection"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "E-mailadres van een klant corrigeren, met samenvoegen van twee app-accounts",
+        "tags" : [ "customer-email-controller" ]
+      }
+    },
     "/api/v1/employee-service-prices" : {
       "delete" : {
         "operationId" : "reset",
@@ -707,7 +1262,7 @@
         "tags" : [ "employment-controller" ]
       },
       "post" : {
-        "operationId" : "create",
+        "operationId" : "create_1",
         "requestBody" : {
           "content" : {
             "application/json" : {
@@ -778,7 +1333,7 @@
         "tags" : [ "employment-controller" ]
       },
       "put" : {
-        "operationId" : "update",
+        "operationId" : "update_1",
         "parameters" : [ {
           "in" : "path",
           "name" : "userId",
@@ -969,6 +1524,34 @@
         "tags" : [ "info-controller" ]
       }
     },
+    "/api/v1/info/employees/{id}/avatar" : {
+      "get" : {
+        "operationId" : "getEmployeeAvatar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
     "/api/v1/info/opening" : {
       "get" : {
         "operationId" : "getOpeningHours",
@@ -1092,6 +1675,170 @@
           }
         },
         "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/events" : {
+      "get" : {
+        "operationId" : "events",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/LoyaltyEvent"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Logboek van de kaart, nieuwste eerst",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/redeem" : {
+      "post" : {
+        "operationId" : "redeem",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoyaltyRedeemRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyCard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Volle kaart verzilveren",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/stamps" : {
+      "post" : {
+        "operationId" : "stamp",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoyaltyStampRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyCard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Stempel(s) zetten",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/undo" : {
+      "post" : {
+        "operationId" : "undo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyCard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Laatste actie op de kaart ongedaan maken",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/scan" : {
+      "post" : {
+        "operationId" : "scan",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoyaltyScanRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyScan"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Kaart scannen en de afspraken van vandaag inchecken",
+        "tags" : [ "loyalty-controller" ]
       }
     },
     "/api/v1/marketing/campaigns" : {
@@ -1292,6 +2039,155 @@
         },
         "summary" : "Aantal afgemelde adressen (beheer)",
         "tags" : [ "unsubscribe-controller" ]
+      }
+    },
+    "/api/v1/offers" : {
+      "get" : {
+        "operationId" : "list",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OfferAdmin"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aanbiedingen, nieuwste eerst (beheer)",
+        "tags" : [ "offer-controller" ]
+      },
+      "post" : {
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OfferRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Aanbieding maken (beheer)",
+        "tags" : [ "offer-controller" ]
+      }
+    },
+    "/api/v1/offers/{id}" : {
+      "get" : {
+        "operationId" : "get",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Eén aanbieding (beheer)",
+        "tags" : [ "offer-controller" ]
+      },
+      "put" : {
+        "operationId" : "update",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OfferRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aanbieding wijzigen (beheer)",
+        "tags" : [ "offer-controller" ]
+      }
+    },
+    "/api/v1/offers/{id}/end" : {
+      "post" : {
+        "operationId" : "end",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aanbieding beëindigen (beheer)",
+        "tags" : [ "offer-controller" ]
       }
     },
     "/api/v1/omissions" : {
@@ -2294,6 +3190,576 @@
   },
   "components" : {
     "schemas" : {
+      "AppAppointment" : {
+        "type" : "object",
+        "properties" : {
+          "can_cancel" : {
+            "type" : "boolean"
+          },
+          "cancel_deadline" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "checked_in" : {
+            "type" : "boolean"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "delay_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "employee" : {
+            "$ref" : "#/components/schemas/AppEmployeeDto"
+          },
+          "end_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "expected_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "loyalty_redeemed" : {
+            "type" : "boolean"
+          },
+          "offer" : {
+            "$ref" : "#/components/schemas/AppOfferRefDto"
+          },
+          "services" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppServiceLineDto"
+            }
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "SITE", "APP", "ADMIN" ]
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "total_price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppAppointments" : {
+        "type" : "object",
+        "properties" : {
+          "cancelled" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppCancelledAppointment"
+            }
+          },
+          "past" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppAppointment"
+            }
+          },
+          "upcoming" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppAppointment"
+            }
+          }
+        }
+      },
+      "AppBookingRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "customer_desired_tasks" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "customer_desired_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "employee" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "AppCancelledAppointment" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "by_customer" : {
+            "type" : "boolean"
+          },
+          "cancelled_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "services" : {
+            "type" : "string"
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AppCodeRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppConfig" : {
+        "type" : "object",
+        "properties" : {
+          "cancel_hours" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyalty_enabled" : {
+            "type" : "boolean"
+          },
+          "loyalty_reward_text" : {
+            "type" : "string"
+          },
+          "loyalty_stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "min_version_android" : {
+            "type" : "string"
+          },
+          "min_version_ios" : {
+            "type" : "string"
+          },
+          "reminder_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "shop_phone" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppCustomer" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "known_names" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "notifications" : {
+            "$ref" : "#/components/schemas/AppNotifications"
+          },
+          "phone_number" : {
+            "type" : "string"
+          },
+          "promotions_consent_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AppCustomerAdmin" : {
+        "type" : "object",
+        "properties" : {
+          "card" : {
+            "$ref" : "#/components/schemas/LoyaltyCard"
+          },
+          "created_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "devices" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "last_seen_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppDeviceRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "platform" : {
+            "type" : "string"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppEmployeeDto" : {
+        "type" : "object",
+        "properties" : {
+          "avatar_url" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppLogin" : {
+        "type" : "object",
+        "properties" : {
+          "customer" : {
+            "$ref" : "#/components/schemas/AppCustomer"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppLoyalty" : {
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "full" : {
+            "type" : "boolean"
+          },
+          "qr_payload" : {
+            "type" : "string"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppMessage" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "OFFER", "MESSAGE" ]
+          },
+          "offer_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sent_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppMessageAdmin" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "OFFER", "MESSAGE" ]
+          },
+          "offer_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "recipients_count" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sent_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppMessageRequest" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppNotifications" : {
+        "type" : "object",
+        "properties" : {
+          "loyalty" : {
+            "type" : "boolean"
+          },
+          "promotions" : {
+            "type" : "boolean"
+          },
+          "reminder" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AppOffer" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "bookable_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "employee_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppOfferItem"
+            }
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "valid_from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "valid_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AppOfferItem" : {
+        "type" : "object",
+        "properties" : {
+          "discount_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "task_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "task_name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppOfferRefDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppProfileRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "notifications" : {
+            "$ref" : "#/components/schemas/Notifications"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppServiceLineDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "regular_price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppSettings" : {
+        "type" : "object",
+        "properties" : {
+          "cancel_hours" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyalty_enabled" : {
+            "type" : "boolean"
+          },
+          "min_version_android" : {
+            "type" : "string"
+          },
+          "min_version_ios" : {
+            "type" : "string"
+          },
+          "reminder_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppSettingsRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "cancel_hours" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyalty_enabled" : {
+            "type" : "boolean"
+          },
+          "min_version_android" : {
+            "type" : "string"
+          },
+          "min_version_ios" : {
+            "type" : "string"
+          },
+          "reminder_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppVerifyRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "device_name" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          }
+        }
+      },
       "AppointmentRequestDto" : {
         "type" : "object",
         "properties" : {
@@ -2336,6 +3802,10 @@
               "$ref" : "#/components/schemas/AppointmentTaskLineDto"
             }
           },
+          "checked_in_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
           "customer_desired_tasks" : {
             "type" : "array",
             "items" : {
@@ -2356,12 +3826,30 @@
           "customer_phone_number" : {
             "type" : "string"
           },
+          "delay_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "employee_name" : {
             "type" : "string"
+          },
+          "has_app" : {
+            "type" : "boolean"
           },
           "id" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "loyalty_redeemed" : {
+            "type" : "boolean"
+          },
+          "offer_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "SITE", "APP", "ADMIN" ]
           },
           "user" : {
             "$ref" : "#/components/schemas/UserResponseDto"
@@ -2746,6 +4234,73 @@
           }
         }
       },
+      "DelayNoticeDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "has_app" : {
+            "type" : "boolean"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "DelayRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "apply_to_following" : {
+            "type" : "boolean"
+          },
+          "minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "DelayResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "notified" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DelayNoticeDto"
+            }
+          }
+        }
+      },
+      "EmailCorrection" : {
+        "type" : "object",
+        "properties" : {
+          "account_moved" : {
+            "type" : "boolean"
+          },
+          "appointments_updated" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cards_merged" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "EmailCorrectionRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "new_email" : {
+            "type" : "string"
+          },
+          "old_email" : {
+            "type" : "string"
+          }
+        }
+      },
       "EmployeeReportLineDto" : {
         "type" : "object",
         "properties" : {
@@ -2896,6 +4451,148 @@
           }
         }
       },
+      "LoyaltyCard" : {
+        "type" : "object",
+        "properties" : {
+          "customer_name" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "full" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "LoyaltyEvent" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "type" : {
+            "type" : "string",
+            "enum" : [ "STAMP", "REDEEM", "UNDO", "MERGE" ]
+          },
+          "undone" : {
+            "type" : "boolean"
+          },
+          "user_name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyRedeemRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "without_appointment" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "LoyaltyScan" : {
+        "type" : "object",
+        "properties" : {
+          "card" : {
+            "$ref" : "#/components/schemas/LoyaltyCard"
+          },
+          "today_appointments" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LoyaltyTodayAppointmentDto"
+            }
+          },
+          "warning" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyScanRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "qr_payload" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyStampRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          }
+        }
+      },
+      "LoyaltyTodayAppointmentDto" : {
+        "type" : "object",
+        "properties" : {
+          "checked_in" : {
+            "type" : "boolean"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "loyalty_redeemed" : {
+            "type" : "boolean"
+          },
+          "services" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "stamped" : {
+            "type" : "boolean"
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
       "ManualEntryRequestDto" : {
         "type" : "object",
         "properties" : {
@@ -2954,12 +4651,24 @@
               "$ref" : "#/components/schemas/EmployeeReportLineDto"
             }
           },
+          "loyaltyRedemptionsCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyaltyRedemptionsWithoutAppointmentCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "month" : {
             "type" : "integer",
             "format" : "int32"
           },
           "monthName" : {
             "type" : "string"
+          },
+          "offerBookingsCount" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "totalAppointments" : {
             "type" : "integer",
@@ -2984,6 +4693,144 @@
           "year" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "Notifications" : {
+        "type" : "object",
+        "properties" : {
+          "loyalty" : {
+            "type" : "boolean"
+          },
+          "promotions" : {
+            "type" : "boolean"
+          },
+          "reminder" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "OfferAdmin" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "bookable_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "booked_count" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employee_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "ended_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OfferItem"
+            }
+          },
+          "notified_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "notified_count" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "ENDED" ]
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "valid_from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "valid_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OfferItem" : {
+        "type" : "object",
+        "properties" : {
+          "discount_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "task_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "OfferRequest" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "bookable_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "employee_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OfferItem"
+            }
+          },
+          "notify" : {
+            "type" : "boolean"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "valid_from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "valid_until" : {
+            "type" : "string",
+            "format" : "date-time"
           }
         }
       },
@@ -3432,7 +5279,7 @@
           },
           "source" : {
             "type" : "string",
-            "enum" : [ "BULK", "SINGLE" ]
+            "enum" : [ "BULK", "SINGLE", "CUSTOMER" ]
           },
           "total_price_in_cents" : {
             "type" : "integer",
@@ -3770,6 +5617,12 @@
       }
     },
     "securitySchemes" : {
+      "appBearerAuth" : {
+        "bearerFormat" : "opaak app-token",
+        "description" : "Sessietoken van de Damster-app (dapp_...), uit POST /api/v1/app/auth/verify. Geldt voor de endpoints onder /api/v1/app, behalve de publieke.",
+        "scheme" : "bearer",
+        "type" : "http"
+      },
       "bearerAuth" : {
         "bearerFormat" : "JWT",
         "scheme" : "bearer",
