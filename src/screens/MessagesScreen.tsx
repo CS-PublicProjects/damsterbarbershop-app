@@ -6,7 +6,7 @@ import { colors, fonts } from '../theme/tokens';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorText } from '../ui/ErrorText';
-import { Screen } from '../ui/Screen';
+import { BACK_TO_CARD, Screen } from '../ui/Screen';
 
 export default function MessagesScreen() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export default function MessagesScreen() {
   return (
     <Screen
       title="Berichten"
-      back="Kaart & meer"
+      back={BACK_TO_CARD}
       refreshing={messages.isRefetching}
       onRefresh={() => {
         void messages.refetch();

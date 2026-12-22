@@ -337,7 +337,7 @@ describe('demoSeed', () => {
 
   it('zet bij scenario kaart-vol de stempelkaart vol en laat de standaard ongemoeid', () => {
     expect(demoSeed(at, 'kaart-vol').loyalty).toMatchObject({ stamps: 10, stamps_required: 10, full: true });
-    expect(demoSeed(at, undefined).loyalty).toMatchObject({ stamps: 7, full: false });
+    expect(demoSeed(at, '').loyalty).toMatchObject({ stamps: 7, full: false });
     expect(demoSeed(at, 'onbekend').loyalty).toMatchObject({ stamps: 7, full: false });
   });
 

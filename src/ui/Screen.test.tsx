@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Text } from 'react-native';
 import { mockRouter } from '../../test/render';
-import { Screen } from './Screen';
+import { BACK_TO_CARD, Screen } from './Screen';
 
 describe('Screen', () => {
   it('toont de titel zonder terugknop', async () => {
@@ -10,14 +9,20 @@ describe('Screen', () => {
     expect(screen.queryByLabelText(/Terug naar/)).toBeNull();
   });
 
-  it('toont een terugknop boven de titel die een scherm terug gaat', async () => {
-    await render(
-      <Screen title="Profiel" back="Kaart & meer">
-        <Text>inhoud</Text>
-      </Screen>,
-    );
+  it('gaat met de terugknop een scherm terug als er geschiedenis is', async () => {
+    mockRouter.canGoBack.mockReturnValue(true);
+    await render(<Screen title="Profiel" back={BACK_TO_CARD} />);
     expect(screen.getByText('Profiel')).toBeOnTheScreen();
     await fireEvent.press(screen.getByLabelText('Terug naar Kaart & meer'));
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
+    expect(mockRouter.replace).not.toHaveBeenCalled();
+  });
+
+  it('valt zonder geschiedenis (koude start vanuit een melding) terug op de Kaart-tab', async () => {
+    mockRouter.canGoBack.mockReturnValue(false);
+    await render(<Screen title="Berichten" back={BACK_TO_CARD} />);
+    await fireEvent.press(screen.getByLabelText('Terug naar Kaart & meer'));
+    expect(mockRouter.back).not.toHaveBeenCalled();
+    expect(mockRouter.replace).toHaveBeenCalledWith('/kaart');
   });
 });

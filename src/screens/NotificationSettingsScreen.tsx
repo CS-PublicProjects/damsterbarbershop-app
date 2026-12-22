@@ -9,7 +9,7 @@ import type { PushPermission } from '../push/push';
 import { colors, fonts } from '../theme/tokens';
 import { Button } from '../ui/Button';
 import { ErrorText } from '../ui/ErrorText';
-import { Screen } from '../ui/Screen';
+import { BACK_TO_CARD, Screen } from '../ui/Screen';
 
 type Flag = keyof NotificationPrefs;
 
@@ -83,7 +83,7 @@ export default function NotificationSettingsScreen() {
   }
 
   return (
-    <Screen title="Meldingen" back="Kaart & meer">
+    <Screen title="Meldingen" back={BACK_TO_CARD}>
       {permission === 'denied' ? (
         <View style={styles.group}>
           <Text style={styles.text}>Meldingen staan uit op je telefoon.</Text>

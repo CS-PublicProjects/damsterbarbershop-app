@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
-export const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn() };
+export const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: jest.fn(() => true) };
 
 let params: Record<string, string | string[]> = {};
 let segments: string[] = [];
@@ -18,6 +18,8 @@ export function resetRouterMock(): void {
   mockRouter.push.mockReset();
   mockRouter.replace.mockReset();
   mockRouter.back.mockReset();
+  mockRouter.canGoBack.mockReset();
+  mockRouter.canGoBack.mockReturnValue(true);
   params = {};
   segments = [];
 }

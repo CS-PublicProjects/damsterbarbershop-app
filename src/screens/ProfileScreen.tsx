@@ -6,7 +6,7 @@ import { colors, fonts } from '../theme/tokens';
 import { Button } from '../ui/Button';
 import { ErrorText } from '../ui/ErrorText';
 import { KeyboardForm } from '../ui/KeyboardForm';
-import { Screen } from '../ui/Screen';
+import { BACK_TO_CARD, Screen } from '../ui/Screen';
 import { TextField } from '../ui/TextField';
 
 export default function ProfileScreen() {
@@ -42,7 +42,7 @@ export default function ProfileScreen() {
 
   return (
     <KeyboardForm>
-      <Screen title="Profiel" back="Kaart & meer">
+      <Screen title="Profiel" back={BACK_TO_CARD}>
         <View testID="form-error-wrap">
           {errors.form ? (
             <View testID="form-error">
