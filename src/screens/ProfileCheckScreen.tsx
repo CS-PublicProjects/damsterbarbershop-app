@@ -9,8 +9,6 @@ import { Screen } from '../ui/Screen';
 import { TextField } from '../ui/TextField';
 import { View } from 'react-native';
 
-const DEFAULT_PREFS = { reminder: true, loyalty: true, promotions: false };
-
 export default function ProfileCheckScreen() {
   const router = useRouter();
   const me = useMe();
@@ -18,19 +16,21 @@ export default function ProfileCheckScreen() {
   const [editedName, setEditedName] = useState<string | null>(null);
   const [editedPhone, setEditedPhone] = useState<string | null>(null);
 
-  const name = editedName ?? me.data?.name ?? '';
-  const phone = editedPhone ?? me.data?.phone_number ?? '';
-  const canSave = !!name.trim() && !!phone.trim() && !update.isPending;
+  const data = me.data;
+  const name = editedName ?? data?.name ?? '';
+  const phone = editedPhone ?? data?.phone_number ?? '';
+  // Zonder geladen gegevens zouden we de meldingsvoorkeuren met standaardwaarden overschrijven: dan geen Opslaan.
+  const canSave = !!data && !!name.trim() && !!phone.trim() && !update.isPending;
 
   const errors = fieldErrors(update.error);
 
   async function save() {
-    if (!canSave) return;
+    if (!canSave || !data) return;
     try {
       await update.mutateAsync({
         name: name.trim(),
         phone_number: phone.trim(),
-        notifications: me.data?.notifications ?? DEFAULT_PREFS,
+        notifications: data.notifications,
       });
       router.replace('/meldingen-toestaan');
     } catch {
@@ -43,6 +43,7 @@ export default function ProfileCheckScreen() {
       <Screen title="Klopt dit?">
         <View testID="form-error-wrap">
           {errors.form ? <View testID="form-error"><ErrorText error={errors.form} /></View> : null}
+          {me.isError && !data ? <ErrorText error={me.error} /> : null}
         </View>
         <TextField
           label="Naam"

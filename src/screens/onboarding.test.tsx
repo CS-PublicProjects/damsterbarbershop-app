@@ -32,6 +32,54 @@ describe('ProfileCheckScreen', () => {
     });
   });
 
+  it('houdt Opslaan uit zolang je gegevens laden, zodat je voorkeuren niet overschreven worden', async () => {
+    const backend = createFakeBackend();
+    const inner = backend.fetch;
+    let release: () => void = () => undefined;
+    const held = new Promise<void>((r) => {
+      release = r;
+    });
+    backend.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const method = input instanceof Request ? input.method : (init?.method ?? 'GET');
+      const url = input instanceof Request ? input.url : String(input);
+      if (method === 'GET' && url.endsWith(ME)) await held;
+      return inner(input, init);
+    }) as typeof fetch;
+    backend.state.customer = {
+      ...backend.state.customer,
+      name: null,
+      phone_number: null,
+      notifications: { reminder: false, loyalty: false, promotions: false },
+    };
+    await renderWithProviders(<ProfileCheckScreen />, { signedIn: true, backend });
+    await fireEvent.changeText(screen.getByLabelText('Naam'), 'Kees de Vries');
+    await fireEvent.changeText(screen.getByLabelText('Telefoonnummer'), '0612345678');
+    expect(screen.getByLabelText('Opslaan').props.accessibilityState.disabled).toBe(true);
+    await fireEvent.press(screen.getByText('Opslaan'));
+    expect(puts(backend.calls)).toHaveLength(0);
+
+    release();
+    await waitFor(() => expect(screen.getByLabelText('Opslaan').props.accessibilityState.disabled).toBe(false));
+    await fireEvent.press(screen.getByText('Opslaan'));
+    await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/meldingen-toestaan'));
+    expect(puts(backend.calls)[0].body).toEqual({
+      name: 'Kees de Vries',
+      phone_number: '0612345678',
+      notifications: { reminder: false, loyalty: false, promotions: false },
+    });
+  });
+
+  it('toont de fout als je gegevens niet laden en slaat dan niet op', async () => {
+    const backend = createFakeBackend();
+    backend.fail('GET', ME, 503, null, 'De gegevens zijn even niet te laden.');
+    await renderWithProviders(<ProfileCheckScreen />, { signedIn: true, backend });
+    expect(await screen.findByText('De gegevens zijn even niet te laden.')).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByLabelText('Naam'), 'Kees de Vries');
+    await fireEvent.changeText(screen.getByLabelText('Telefoonnummer'), '0612345678');
+    expect(screen.getByLabelText('Opslaan').props.accessibilityState.disabled).toBe(true);
+    expect(puts(backend.calls)).toHaveLength(0);
+  });
+
   it('zet Opslaan uit als de naam leeg is', async () => {
     await setup();
     await waitFor(() => expect(screen.getByLabelText('Naam').props.value).toBe('Kees de Vries'));
