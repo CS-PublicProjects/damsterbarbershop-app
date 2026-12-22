@@ -31,6 +31,30 @@ describe('bookingReducer', () => {
     expect(off.taskIds).toEqual([8]);
   });
 
+  it('keepTasks laat alleen diensten staan die de kapper aanbiedt', () => {
+    const s = base({ step: 'dienst', employeeId: 5, taskIds: [7, 8] });
+    expect(bookingReducer(s, { type: 'keepTasks', taskIds: [7, 9] })).toMatchObject({ step: 'dienst', taskIds: [7] });
+  });
+
+  it('keepTasks geeft dezelfde staat terug als er niets wegvalt', () => {
+    const s = base({ step: 'tijd', taskIds: [7], date: '2026-12-22', time: '10:40:00' });
+    expect(bookingReducer(s, { type: 'keepTasks', taskIds: [7, 8, 9] })).toBe(s);
+  });
+
+  it('keepTasks wist datum en tijd en gaat terug als er later iets wegvalt', () => {
+    const s = base({ step: 'controleren', taskIds: [7, 8], date: '2026-12-22', time: '10:40:00' });
+    expect(bookingReducer(s, { type: 'keepTasks', taskIds: [7] })).toMatchObject({
+      step: 'tijd',
+      taskIds: [7],
+      date: null,
+      time: null,
+    });
+    expect(bookingReducer({ ...s, step: 'tijd' }, { type: 'keepTasks', taskIds: [9] })).toMatchObject({
+      step: 'dienst',
+      taskIds: [],
+    });
+  });
+
   it('wist de tijd bij een andere datum', () => {
     const s = base({ date: '2026-12-22', time: '10:40:00' });
     expect(bookingReducer(s, { type: 'chooseDate', date: '2026-12-23' })).toMatchObject({

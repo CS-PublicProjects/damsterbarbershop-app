@@ -16,6 +16,8 @@ export type BookingState = {
 export type BookingAction =
   | { type: 'chooseEmployee'; employeeId: number | null }
   | { type: 'toggleTask'; taskId: number }
+  /** De diensten van de gekozen kapper zijn geladen: alles wat hij niet aanbiedt valt weg. */
+  | { type: 'keepTasks'; taskIds: number[] }
   | { type: 'chooseDate'; date: string }
   | { type: 'chooseTime'; time: string }
   | { type: 'setName'; name: string }
@@ -71,6 +73,14 @@ export function bookingReducer(s: BookingState, a: BookingAction): BookingState 
         date: null,
         time: null,
       };
+    case 'keepTasks': {
+      const taskIds = s.taskIds.filter((id) => a.taskIds.includes(id));
+      if (taskIds.length === s.taskIds.length) return s;
+      // Datum en tijd hoorden bij de oude diensten; voorbij de dienststap moet er opnieuw gekozen worden.
+      const later = s.step === 'tijd' || s.step === 'controleren';
+      const step = later ? (taskIds.length > 0 ? 'tijd' : 'dienst') : s.step;
+      return { ...s, step, taskIds, date: null, time: null };
+    }
     case 'chooseDate':
       return { ...s, date: a.date, time: null };
     case 'chooseTime':

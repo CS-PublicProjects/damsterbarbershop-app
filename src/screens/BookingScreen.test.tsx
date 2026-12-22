@@ -128,6 +128,44 @@ describe('BookingScreen', () => {
     expect(screen.getByText('We gebruiken kees@example.nl en 0612345678 uit je profiel.')).toBeOnTheScreen();
   });
 
+  it('boekt na een andere kapper alleen de diensten die die kapper aanbiedt', async () => {
+    // Ardit (5) biedt Knippen + Baard (8) niet aan; Kujtim (4) wel.
+    const backend = createFakeBackend();
+    const inner = backend.fetch;
+    backend.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const res = await inner(input, init);
+      const url = new URL(input instanceof Request ? input.url : String(input));
+      if (url.pathname !== '/api/v1/info/tasks' || url.searchParams.get('employee_id') !== '5') return res;
+      const tasks = (await res.json()) as { id?: number }[];
+      return new Response(JSON.stringify(tasks.filter((t) => t.id !== 8)), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }) as typeof fetch;
+    await renderWithProviders(<BookingScreen />, { signedIn: true, backend });
+    await fireEvent.press(await screen.findByText('Kujtim Shabani'));
+    await press('Volgende');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Knippen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Knippen + Baard' }));
+    await press('Terug');
+    await fireEvent.press(await screen.findByText('Ardit Berisha'));
+    await press('Volgende');
+    await screen.findByRole('button', { name: 'Baard trimmen' });
+    expect(screen.queryByRole('button', { name: 'Knippen + Baard' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Knippen', selected: true })).toBeOnTheScreen();
+    await press('Volgende');
+    await fireEvent.press(await screen.findByText('wo 23 dec'));
+    await fireEvent.press(await screen.findByText('10:40'));
+    await press('Volgende');
+    await screen.findByText('Voor wie?');
+    expect(screen.queryByText('Knippen + Baard')).toBeNull();
+    expect(screen.getByText('Knippen')).toBeOnTheScreen();
+    await press('Afspraak maken');
+    await screen.findByText('Boeking bevestigd!');
+    expect(posts(backend)).toHaveLength(1);
+    expect(posts(backend)[0].body).toMatchObject({ employee: 5, customer_desired_tasks: [7] });
+  });
+
   it('geen voorkeur stuurt employee null en toont de toegewezen kapper', async () => {
     const { backend } = await renderWithProviders(<BookingScreen />, {
       signedIn: true,

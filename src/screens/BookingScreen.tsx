@@ -1,4 +1,4 @@
-import { useReducer, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -82,6 +82,15 @@ export default function BookingScreen() {
   const dates = useAvailableDates(state.taskIds, employeeId);
   const slots = useTimeslots(state.taskIds, employeeId, state.date);
 
+  // Na een andere kapper vallen diensten weg die hij niet aanbiedt; anders zouden ze ongeprijsd mee geboekt worden.
+  useEffect(() => {
+    if (!tasks.data) return;
+    dispatch({
+      type: 'keepTasks',
+      taskIds: tasks.data.flatMap((t) => (t.id === undefined ? [] : [t.id])),
+    });
+  }, [tasks.data]);
+
   const act = (action: BookingAction) => {
     setError(null);
     dispatch(action);
@@ -101,15 +110,18 @@ export default function BookingScreen() {
       price_in_cents: t.price_in_cents ?? 0,
     }));
 
+  // Geboekt wordt precies wat geprijsd in Controleren staat.
+  const bookable = chosenTasks.length > 0 && chosenTasks.length === state.taskIds.length;
+
   async function submit() {
-    if (submitting.current || state.date === null || state.time === null) return;
+    if (submitting.current || !bookable || state.date === null || state.time === null) return;
     submitting.current = true;
     setError(null);
     try {
       const appointment = await create.mutateAsync({
         customer_name: customerName.trim(),
         employee: state.employeeId ?? null,
-        customer_desired_tasks: state.taskIds,
+        customer_desired_tasks: state.taskIds.filter((id) => chosenTasks.some((t) => t.id === id)),
         customer_desired_time: desiredTime(state),
       });
       dispatch({ type: 'booked', appointment });
@@ -231,7 +243,7 @@ export default function BookingScreen() {
           <Button
             title="Afspraak maken"
             onPress={() => void submit()}
-            disabled={!hasPhone || !canContinue({ ...state, customerName })}
+            disabled={!hasPhone || !bookable || !canContinue({ ...state, customerName })}
             loading={create.isPending}
           />
         ) : (
