@@ -1,0 +1,138 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx expo install --check
+      - name: Types actueel
+        run: npm run generate:api && git diff --exit-code src/api/schema.generated.ts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --ci --coverage
+
+  android:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAS_GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON_B64 != '' }}
+      HAS_GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+      - run: npm ci
+      - name: google-services.json (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICES_JSON == 'true'
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+        run: |
+          mkdir -p secrets
+          echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > secrets/google-services.json
+      - name: GoogleService-Info.plist (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICE_INFO_PLIST == 'true'
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
+        run: |
+          mkdir -p secrets
+          echo "$GOOGLE_SERVICE_INFO_PLIST_B64" | base64 --decode > secrets/GoogleService-Info.plist
+      - run: npx expo prebuild --platform android --clean
+      - name: Android NDK installeren (met een nieuwe poging)
+        run: |
+          NDK_VERSION=$(grep -E '^ndkVersion' node_modules/react-native/gradle/libs.versions.toml | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ -z "$NDK_VERSION" ]; then echo "NDK-versie niet gevonden" >&2; exit 1; fi
+          echo "NDK $NDK_VERSION"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          for attempt in 1 2 3; do
+            if "$SDKMANAGER" --install "ndk;$NDK_VERSION" < <(yes); then
+              exit 0
+            fi
+            echo "Poging $attempt mislukt, deelinstallatie opruimen en opnieuw proberen" >&2
+            rm -rf "$ANDROID_HOME/ndk/$NDK_VERSION"
+            sleep 10
+          done
+          exit 1
+      - name: Release-APK bouwen
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: damster-android-release-debugsigned
+          path: android/app/build/outputs/apk/release/*.apk
+          retention-days: 7
+          if-no-files-found: error
+
+  ios:
+    needs: check
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      HAS_GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON_B64 != '' }}
+      HAS_GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+      - run: npm ci
+      - name: google-services.json (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICES_JSON == 'true'
+        env:
+          GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+        run: |
+          mkdir -p secrets
+          echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > secrets/google-services.json
+      - name: GoogleService-Info.plist (alleen als het geheim er is)
+        if: env.HAS_GOOGLE_SERVICE_INFO_PLIST == 'true'
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_B64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_B64 }}
+        run: |
+          mkdir -p secrets
+          echo "$GOOGLE_SERVICE_INFO_PLIST_B64" | base64 --decode > secrets/GoogleService-Info.plist
+      - run: npx expo prebuild --platform ios --clean
+      - name: Simulatorbouw (zonder ondertekening)
+        run: |
+          xcodebuild \
+            -workspace ios/DamsterBarbershop.xcworkspace \
+            -scheme DamsterBarbershop \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build

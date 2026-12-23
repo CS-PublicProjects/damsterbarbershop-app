@@ -1,0 +1,4 @@
+feature-graphic.png  -> Google Play: Feature graphic (1024x500)
+play-icon.png        -> Google Play: App-icoon (512x512)
+fastlane/screenshots/nl-NL/*.png                                 -> App Store (deliver, 6,9 inch, 1320x2868)
+fastlane/metadata/android/nl-NL/images/phoneScreenshots/*.png    -> Google Play (supply, telefoon, 1080x1920)

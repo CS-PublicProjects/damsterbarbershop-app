@@ -1,0 +1,5638 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "description" : "API voor de website (boeken) en de beheeromgeving.\nWijzigende verzoeken die met de inlogcookie inloggen, sturen de header X-CSRF-Protection mee (zie CookieCsrfGuard).",
+    "title" : "Damster Barbershop API",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "https://api.damsterbarbershop.nl"
+  } ],
+  "security" : [ {
+    "bearerAuth" : [ ]
+  }, {
+    "cookieAuth" : [ ]
+  } ],
+  "paths" : {
+    "/api/v1/app-customers" : {
+      "get" : {
+        "operationId" : "search",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppCustomerAdmin"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-klanten zoeken op e-mail en naam (maximaal 50)",
+        "tags" : [ "app-customer-admin-controller" ]
+      }
+    },
+    "/api/v1/app-customers/by-email" : {
+      "get" : {
+        "operationId" : "byEmail",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "email",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppCustomerAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-klant opzoeken op e-mailadres",
+        "tags" : [ "app-customer-admin-controller" ]
+      }
+    },
+    "/api/v1/app-customers/{id}" : {
+      "delete" : {
+        "operationId" : "delete_2",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "App-klant wissen op verzoek via de zaak",
+        "tags" : [ "app-customer-admin-controller" ]
+      }
+    },
+    "/api/v1/app-messages" : {
+      "get" : {
+        "operationId" : "list_2",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppMessageAdmin"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Verstuurde berichten, nieuwste eerst, maximaal 100 (beheer)",
+        "tags" : [ "app-message-controller" ]
+      },
+      "post" : {
+        "operationId" : "send",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppMessageRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppMessageAdmin"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Bericht versturen (beheer)",
+        "tags" : [ "app-message-controller" ]
+      }
+    },
+    "/api/v1/app-settings" : {
+      "get" : {
+        "operationId" : "get_2",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppSettings"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-instellingen (beheer)",
+        "tags" : [ "app-settings-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_3",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppSettingsRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppSettings"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "App-instellingen wijzigen (beheer)",
+        "tags" : [ "app-settings-controller" ]
+      }
+    },
+    "/api/v1/app/appointments" : {
+      "get" : {
+        "operationId" : "list_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppAppointments"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn afspraken (app)",
+        "tags" : [ "app-appointment-controller" ]
+      },
+      "post" : {
+        "operationId" : "book",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppBookingRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppAppointment"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Een afspraak boeken met het account van de app",
+        "tags" : [ "app-appointment-controller" ]
+      }
+    },
+    "/api/v1/app/appointments/{id}" : {
+      "delete" : {
+        "operationId" : "cancel",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Een afspraak annuleren tot de annuleergrens (app)",
+        "tags" : [ "app-appointment-controller" ]
+      }
+    },
+    "/api/v1/app/auth/code" : {
+      "post" : {
+        "operationId" : "requestCode",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppCodeRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "description" : "Accepted"
+          }
+        },
+        "summary" : "Inlogcode aanvragen (publiek)",
+        "tags" : [ "app-auth-controller" ]
+      }
+    },
+    "/api/v1/app/auth/logout" : {
+      "post" : {
+        "operationId" : "logout_1",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Uitloggen op dit toestel (app)",
+        "tags" : [ "app-auth-controller" ]
+      }
+    },
+    "/api/v1/app/auth/verify" : {
+      "post" : {
+        "operationId" : "verify",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppVerifyRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppLogin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Code controleren en inloggen (publiek)",
+        "tags" : [ "app-auth-controller" ]
+      }
+    },
+    "/api/v1/app/config" : {
+      "get" : {
+        "operationId" : "get_4",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppConfig"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Publieke app-config (publiek)",
+        "tags" : [ "app-config-controller" ]
+      }
+    },
+    "/api/v1/app/device" : {
+      "delete" : {
+        "operationId" : "remove",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Toestel afmelden voor meldingen (app)",
+        "tags" : [ "app-device-controller" ]
+      },
+      "put" : {
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppDeviceRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Toestel registreren voor meldingen (app)",
+        "tags" : [ "app-device-controller" ]
+      }
+    },
+    "/api/v1/app/loyalty" : {
+      "get" : {
+        "operationId" : "get_3",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppLoyalty"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn stempelkaart (app)",
+        "tags" : [ "app-loyalty-controller" ]
+      }
+    },
+    "/api/v1/app/me" : {
+      "delete" : {
+        "operationId" : "delete_1",
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "summary" : "Mijn account verwijderen (app)",
+        "tags" : [ "app-me-controller" ]
+      },
+      "get" : {
+        "operationId" : "get_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppCustomer"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn account (app)",
+        "tags" : [ "app-me-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_2",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppProfileRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppCustomer"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Mijn profiel en meldingsvoorkeuren wijzigen (app)",
+        "tags" : [ "app-me-controller" ]
+      }
+    },
+    "/api/v1/app/messages" : {
+      "get" : {
+        "operationId" : "messages",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppMessage"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Berichten van de laatste 90 dagen (app)",
+        "tags" : [ "app-offer-controller" ]
+      }
+    },
+    "/api/v1/app/offers" : {
+      "get" : {
+        "operationId" : "list_3",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppOffer"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Lopende aanbiedingen (app)",
+        "tags" : [ "app-offer-controller" ]
+      }
+    },
+    "/api/v1/appointments" : {
+      "get" : {
+        "operationId" : "getUpcoming",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "employeeId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "from",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "in" : "query",
+          "name" : "to",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppointmentResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      },
+      "post" : {
+        "operationId" : "createAppointment",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AppointmentRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AppointmentResponseDto"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      }
+    },
+    "/api/v1/appointments/revoke" : {
+      "post" : {
+        "operationId" : "revokeAppointments",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RevokeAppointmentsRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RevokeAppointmentsResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      }
+    },
+    "/api/v1/appointments/revoked" : {
+      "get" : {
+        "operationId" : "getRevoked",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 25
+          }
+        }, {
+          "in" : "query",
+          "name" : "source",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "BULK", "SINGLE", "CUSTOMER" ]
+          }
+        }, {
+          "in" : "query",
+          "name" : "since",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageRevokedAppointmentResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      }
+    },
+    "/api/v1/appointments/{appointmentId}" : {
+      "delete" : {
+        "operationId" : "revokeAppointment",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "appointmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "notifyCustomer",
+          "required" : false,
+          "schema" : {
+            "type" : "boolean",
+            "default" : false
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      }
+    },
+    "/api/v1/appointments/{appointmentId}/delay" : {
+      "post" : {
+        "operationId" : "delay",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "appointmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DelayRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DelayResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "appointment-controller" ]
+      }
+    },
+    "/api/v1/auth/login" : {
+      "post" : {
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JwtResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/logout" : {
+      "post" : {
+        "operationId" : "logout",
+        "responses" : {
+          "204" : {
+            "description" : "Cookie gewist"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/auth/profile" : {
+      "get" : {
+        "operationId" : "profile",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "auth-controller" ]
+      }
+    },
+    "/api/v1/blocks" : {
+      "get" : {
+        "operationId" : "getAllBlockedItems",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/BlockedItemResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "block-controller" ]
+      },
+      "post" : {
+        "operationId" : "blockItem",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BlockRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "block-controller" ]
+      }
+    },
+    "/api/v1/blocks/check" : {
+      "get" : {
+        "operationId" : "isBlocked",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "boolean"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "block-controller" ]
+      }
+    },
+    "/api/v1/blocks/{id}" : {
+      "delete" : {
+        "operationId" : "revokeBlockItem",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "block-controller" ]
+      }
+    },
+    "/api/v1/categories" : {
+      "get" : {
+        "operationId" : "getAllTaskCategories",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "filter",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CategoryResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "task-category-controller" ]
+      },
+      "post" : {
+        "operationId" : "createTaskCategory",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TaskCategoryRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "task-category-controller" ]
+      }
+    },
+    "/api/v1/categories/{taskCategoryId}" : {
+      "delete" : {
+        "operationId" : "deleteTaskCategoryById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskCategoryId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "task-category-controller" ]
+      },
+      "get" : {
+        "operationId" : "getTaskCategoryById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskCategoryId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "task-category-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateTaskCategoryById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskCategoryId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TaskCategoryRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "task-category-controller" ]
+      }
+    },
+    "/api/v1/categories/{taskCategoryId}/tasks" : {
+      "post" : {
+        "operationId" : "createTask",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskCategoryId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TaskRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TaskResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "task-category-controller" ]
+      }
+    },
+    "/api/v1/cms/contents/{id}" : {
+      "patch" : {
+        "operationId" : "updateContentById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ContentRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "content-controller" ]
+      }
+    },
+    "/api/v1/cms/sections" : {
+      "get" : {
+        "operationId" : "getContentSections",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ContentSectionResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "content-section-controller" ]
+      }
+    },
+    "/api/v1/cms/sections/{id}" : {
+      "get" : {
+        "operationId" : "getContentSectionById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ContentSectionResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "content-section-controller" ]
+      }
+    },
+    "/api/v1/customers" : {
+      "get" : {
+        "operationId" : "getAllCustomers",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 6
+          }
+        }, {
+          "in" : "query",
+          "name" : "email",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "phoneNumber",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "name",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageCustomerOverviewResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "customer-controller" ]
+      }
+    },
+    "/api/v1/customers/email" : {
+      "put" : {
+        "operationId" : "correct",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmailCorrectionRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmailCorrection"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "E-mailadres van een klant corrigeren, met samenvoegen van twee app-accounts",
+        "tags" : [ "customer-email-controller" ]
+      }
+    },
+    "/api/v1/employee-service-prices" : {
+      "delete" : {
+        "operationId" : "reset",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "employee_id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "service_id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "employee-service-price-controller" ]
+      },
+      "get" : {
+        "operationId" : "getMatrix",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EmployeeServicePriceMatrixDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "employee-service-price-controller" ]
+      },
+      "put" : {
+        "operationId" : "upsert",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmployeeServicePriceRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "employee-service-price-controller" ]
+      }
+    },
+    "/api/v1/employees" : {
+      "get" : {
+        "operationId" : "getAll_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/UserResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      },
+      "post" : {
+        "operationId" : "create_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmployeeRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserResponseDto"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      }
+    },
+    "/api/v1/employees/{userId}" : {
+      "delete" : {
+        "operationId" : "delete",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "userId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      },
+      "get" : {
+        "operationId" : "getById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "userId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      },
+      "put" : {
+        "operationId" : "update_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "userId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EmployeeRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      }
+    },
+    "/api/v1/employees/{userId}/appointments" : {
+      "get" : {
+        "operationId" : "getByIdWithAppointments",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "userId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "date",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AppointmentResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      }
+    },
+    "/api/v1/employees/{userId}/avatar" : {
+      "post" : {
+        "operationId" : "uploadPhoto",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "userId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "image" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                },
+                "required" : [ "image" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "employment-controller" ]
+      }
+    },
+    "/api/v1/info/appointments" : {
+      "get" : {
+        "operationId" : "getAvailableDates",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "desiredTasks",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "userId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "string",
+                    "format" : "date"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/info/categories" : {
+      "get" : {
+        "operationId" : "getAllTaskCategories_1",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CategoryResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/info/employees" : {
+      "get" : {
+        "operationId" : "getEmployees",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProfileResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/info/employees/{id}/avatar" : {
+      "get" : {
+        "operationId" : "getEmployeeAvatar",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/info/opening" : {
+      "get" : {
+        "operationId" : "getOpeningHours",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "string"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/info/site-content" : {
+      "get" : {
+        "description" : "Cache-Control: public, max-age=60.",
+        "operationId" : "siteContent",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SiteContentDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "security" : [ ],
+        "summary" : "Alle websiteteksten en de zichtbare reviews (publiek)",
+        "tags" : [ "site-content-info-controller" ]
+      }
+    },
+    "/api/v1/info/tasks" : {
+      "get" : {
+        "operationId" : "getTasks",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "employee_id",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TaskResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/info/timeslots" : {
+      "get" : {
+        "operationId" : "getAvailableTimeSlotsByDate",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "desiredTasks",
+          "required" : true,
+          "schema" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "userId",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "in" : "query",
+          "name" : "desiredDate",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "string",
+                    "format" : "time-local"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "info-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/events" : {
+      "get" : {
+        "operationId" : "events",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/LoyaltyEvent"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Logboek van de kaart, nieuwste eerst",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/redeem" : {
+      "post" : {
+        "operationId" : "redeem",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoyaltyRedeemRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyCard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Volle kaart verzilveren",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/stamps" : {
+      "post" : {
+        "operationId" : "stamp",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoyaltyStampRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyCard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Stempel(s) zetten",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/cards/{id}/undo" : {
+      "post" : {
+        "operationId" : "undo",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyCard"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Laatste actie op de kaart ongedaan maken",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/loyalty/scan" : {
+      "post" : {
+        "operationId" : "scan",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoyaltyScanRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/LoyaltyScan"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Kaart scannen en de afspraken van vandaag inchecken",
+        "tags" : [ "loyalty-controller" ]
+      }
+    },
+    "/api/v1/marketing/campaigns" : {
+      "get" : {
+        "operationId" : "getAllCampaigns",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CampaignDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "campaign-controller" ]
+      },
+      "post" : {
+        "operationId" : "createCampaign",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateCampaignRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CampaignDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "campaign-controller" ]
+      }
+    },
+    "/api/v1/marketing/campaigns/preview" : {
+      "post" : {
+        "operationId" : "previewCampaign",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PreviewCampaignRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CustomerOverviewResponseDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "campaign-controller" ]
+      }
+    },
+    "/api/v1/marketing/campaigns/{id}" : {
+      "get" : {
+        "operationId" : "getCampaign",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CampaignDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "campaign-controller" ]
+      }
+    },
+    "/api/v1/marketing/campaigns/{id}/logs" : {
+      "get" : {
+        "operationId" : "getCampaignLogs",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CampaignLogDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "campaign-controller" ]
+      }
+    },
+    "/api/v1/marketing/unsubscribe" : {
+      "post" : {
+        "description" : "Altijd 204, ook voor een onbekende token of een herhaalde afmelding.",
+        "operationId" : "unsubscribe",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UnsubscribeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ ],
+        "summary" : "Afmelden met de token uit de afmeldlink (publiek)",
+        "tags" : [ "unsubscribe-controller" ]
+      }
+    },
+    "/api/v1/marketing/unsubscribe/one-click" : {
+      "post" : {
+        "description" : "Altijd 200, ook voor een onbekende token of een herhaalde afmelding.",
+        "operationId" : "oneClick",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "token",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ ],
+        "summary" : "One-click-afmelden vanuit de mailclient (RFC 8058, publiek)",
+        "tags" : [ "unsubscribe-controller" ]
+      }
+    },
+    "/api/v1/marketing/unsubscribe/stats" : {
+      "get" : {
+        "operationId" : "stats",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UnsubscribeStatsDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aantal afgemelde adressen (beheer)",
+        "tags" : [ "unsubscribe-controller" ]
+      }
+    },
+    "/api/v1/offers" : {
+      "get" : {
+        "operationId" : "list",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OfferAdmin"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aanbiedingen, nieuwste eerst (beheer)",
+        "tags" : [ "offer-controller" ]
+      },
+      "post" : {
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OfferRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "summary" : "Aanbieding maken (beheer)",
+        "tags" : [ "offer-controller" ]
+      }
+    },
+    "/api/v1/offers/{id}" : {
+      "get" : {
+        "operationId" : "get",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Eén aanbieding (beheer)",
+        "tags" : [ "offer-controller" ]
+      },
+      "put" : {
+        "operationId" : "update",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OfferRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aanbieding wijzigen (beheer)",
+        "tags" : [ "offer-controller" ]
+      }
+    },
+    "/api/v1/offers/{id}/end" : {
+      "post" : {
+        "operationId" : "end",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OfferAdmin"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "Aanbieding beëindigen (beheer)",
+        "tags" : [ "offer-controller" ]
+      }
+    },
+    "/api/v1/omissions" : {
+      "get" : {
+        "operationId" : "getAllOmissions",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/OmissionResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "omission-controller" ]
+      },
+      "post" : {
+        "operationId" : "createOmission",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/OmissionRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OmissionResponseDto"
+                }
+              }
+            },
+            "description" : "Created"
+          }
+        },
+        "tags" : [ "omission-controller" ]
+      }
+    },
+    "/api/v1/omissions/{omissionId}" : {
+      "delete" : {
+        "operationId" : "deleteOmissionById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "omissionId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "omission-controller" ]
+      },
+      "get" : {
+        "operationId" : "getOmissionById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "omissionId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/OmissionResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "omission-controller" ]
+      }
+    },
+    "/api/v1/portfolio/items" : {
+      "get" : {
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PortfolioItemResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "portfolio-controller" ]
+      },
+      "post" : {
+        "operationId" : "addPortfolioItem",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "alt",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "image" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                },
+                "required" : [ "image" ]
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PortfolioItemResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "portfolio-controller" ]
+      }
+    },
+    "/api/v1/portfolio/items/{itemId}" : {
+      "delete" : {
+        "operationId" : "removePortfolioItem",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "itemId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "portfolio-controller" ]
+      }
+    },
+    "/api/v1/preferences" : {
+      "get" : {
+        "operationId" : "getAllPreferences",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/PreferenceResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "preference-controller" ]
+      }
+    },
+    "/api/v1/preferences/{id}/toggle" : {
+      "post" : {
+        "operationId" : "togglePreference",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "preference-controller" ]
+      }
+    },
+    "/api/v1/reports/daily" : {
+      "get" : {
+        "operationId" : "getDailyReport",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "date",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DailyReportResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/daily/pdf" : {
+      "get" : {
+        "operationId" : "downloadDailyReportPdf",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "date",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/entries" : {
+      "get" : {
+        "operationId" : "getEntries",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "date",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ManualEntryResponseDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      },
+      "post" : {
+        "operationId" : "createEntry",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ManualEntryRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ManualEntryResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/entries/{id}" : {
+      "delete" : {
+        "operationId" : "deleteEntry",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/monthly" : {
+      "get" : {
+        "operationId" : "getMonthlyReport",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "year",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "month",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MonthlyReportResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/monthly/pdf" : {
+      "get" : {
+        "operationId" : "downloadMonthlyReportPdf",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "year",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "month",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/sales" : {
+      "get" : {
+        "operationId" : "getSales",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "date",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProductSaleResponseDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      },
+      "post" : {
+        "operationId" : "createSale",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProductSaleRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProductSaleResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/sales/monthly" : {
+      "get" : {
+        "operationId" : "getMonthlySales",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "year",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }, {
+          "in" : "query",
+          "name" : "month",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ProductSaleResponseDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/reports/sales/{id}" : {
+      "delete" : {
+        "operationId" : "deleteSale",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "report-controller" ]
+      }
+    },
+    "/api/v1/site-content/reviews" : {
+      "get" : {
+        "operationId" : "getReviews",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SiteReviewDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Alle reviews, ook de verborgen, op sortOrder en dan id (beheer)",
+        "tags" : [ "site-content-controller" ]
+      },
+      "post" : {
+        "operationId" : "createReview",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SiteReviewRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SiteReviewDto"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Review toevoegen, achteraan in de volgorde (beheer)",
+        "tags" : [ "site-content-controller" ]
+      }
+    },
+    "/api/v1/site-content/reviews/order" : {
+      "put" : {
+        "description" : "Body: [id, id, ...]. Zet sortOrder op 1..n in die volgorde; reviews die er niet in staan komen daarachter in hun huidige volgorde. Antwoord: alle reviews, zoals GET.",
+        "operationId" : "reorderReviews",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "type" : "integer",
+                  "format" : "int64"
+                }
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SiteReviewDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Volgorde van de reviews (beheer)",
+        "tags" : [ "site-content-controller" ]
+      }
+    },
+    "/api/v1/site-content/reviews/{id}" : {
+      "delete" : {
+        "operationId" : "deleteReview",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Review verwijderen (beheer)",
+        "tags" : [ "site-content-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateReview",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SiteReviewRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SiteReviewDto"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Review wijzigen (beheer)",
+        "tags" : [ "site-content-controller" ]
+      }
+    },
+    "/api/v1/site-content/texts" : {
+      "get" : {
+        "operationId" : "getTexts",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SiteTextDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Alle websiteteksten, op sortOrder (beheer)",
+        "tags" : [ "site-content-controller" ]
+      },
+      "put" : {
+        "description" : "Standaardtekst terugzetten: stuur defaultValue als value. Antwoord: alle teksten, zoals GET.",
+        "operationId" : "updateTexts",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/SiteTextUpdateDto"
+                }
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SiteTextDto"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Bad Request"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description" : "Not Found"
+          }
+        },
+        "summary" : "Een of meer teksten opslaan, alles of niets (beheer)",
+        "tags" : [ "site-content-controller" ]
+      }
+    },
+    "/api/v1/statistics" : {
+      "get" : {
+        "operationId" : "getAll_2",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "integer",
+                    "format" : "int32"
+                  }
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "statistic-controller" ]
+      }
+    },
+    "/api/v1/tasks" : {
+      "get" : {
+        "operationId" : "getAllTasks",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "filter",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TaskResponseDto"
+                  },
+                  "uniqueItems" : true
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "task-controller" ]
+      }
+    },
+    "/api/v1/tasks/{taskId}" : {
+      "delete" : {
+        "operationId" : "deleteTaskById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "task-controller" ]
+      },
+      "get" : {
+        "operationId" : "getTaskById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TaskResponseDto"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "task-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateTaskById",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "taskId",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TaskRequestDto"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        },
+        "tags" : [ "task-controller" ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "AppAppointment" : {
+        "type" : "object",
+        "properties" : {
+          "can_cancel" : {
+            "type" : "boolean"
+          },
+          "cancel_deadline" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "checked_in" : {
+            "type" : "boolean"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "delay_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "employee" : {
+            "$ref" : "#/components/schemas/AppEmployeeDto"
+          },
+          "end_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "expected_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "loyalty_redeemed" : {
+            "type" : "boolean"
+          },
+          "offer" : {
+            "$ref" : "#/components/schemas/AppOfferRefDto"
+          },
+          "services" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppServiceLineDto"
+            }
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "SITE", "APP", "ADMIN" ]
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "total_price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppAppointments" : {
+        "type" : "object",
+        "properties" : {
+          "cancelled" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppCancelledAppointment"
+            }
+          },
+          "past" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppAppointment"
+            }
+          },
+          "upcoming" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppAppointment"
+            }
+          }
+        }
+      },
+      "AppBookingRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "customer_desired_tasks" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "customer_desired_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "employee" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "AppCancelledAppointment" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "by_customer" : {
+            "type" : "boolean"
+          },
+          "cancelled_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "services" : {
+            "type" : "string"
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AppCodeRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppConfig" : {
+        "type" : "object",
+        "properties" : {
+          "cancel_hours" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyalty_enabled" : {
+            "type" : "boolean"
+          },
+          "loyalty_reward_text" : {
+            "type" : "string"
+          },
+          "loyalty_stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "min_version_android" : {
+            "type" : "string"
+          },
+          "min_version_ios" : {
+            "type" : "string"
+          },
+          "reminder_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "shop_phone" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppCustomer" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "known_names" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "notifications" : {
+            "$ref" : "#/components/schemas/AppNotifications"
+          },
+          "phone_number" : {
+            "type" : "string"
+          },
+          "promotions_consent_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AppCustomerAdmin" : {
+        "type" : "object",
+        "properties" : {
+          "card" : {
+            "$ref" : "#/components/schemas/LoyaltyCard"
+          },
+          "created_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "devices" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "last_seen_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppDeviceRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "platform" : {
+            "type" : "string"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppEmployeeDto" : {
+        "type" : "object",
+        "properties" : {
+          "avatar_url" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppLogin" : {
+        "type" : "object",
+        "properties" : {
+          "customer" : {
+            "$ref" : "#/components/schemas/AppCustomer"
+          },
+          "token" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppLoyalty" : {
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "full" : {
+            "type" : "boolean"
+          },
+          "qr_payload" : {
+            "type" : "string"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppMessage" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "OFFER", "MESSAGE" ]
+          },
+          "offer_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sent_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppMessageAdmin" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "OFFER", "MESSAGE" ]
+          },
+          "offer_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "recipients_count" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sent_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppMessageRequest" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppNotifications" : {
+        "type" : "object",
+        "properties" : {
+          "loyalty" : {
+            "type" : "boolean"
+          },
+          "promotions" : {
+            "type" : "boolean"
+          },
+          "reminder" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AppOffer" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "bookable_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "employee_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppOfferItem"
+            }
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "valid_from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "valid_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AppOfferItem" : {
+        "type" : "object",
+        "properties" : {
+          "discount_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "task_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "task_name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppOfferRefDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppProfileRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "notifications" : {
+            "$ref" : "#/components/schemas/Notifications"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppServiceLineDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "regular_price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppSettings" : {
+        "type" : "object",
+        "properties" : {
+          "cancel_hours" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyalty_enabled" : {
+            "type" : "boolean"
+          },
+          "min_version_android" : {
+            "type" : "string"
+          },
+          "min_version_ios" : {
+            "type" : "string"
+          },
+          "reminder_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppSettingsRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "cancel_hours" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyalty_enabled" : {
+            "type" : "boolean"
+          },
+          "min_version_android" : {
+            "type" : "string"
+          },
+          "min_version_ios" : {
+            "type" : "string"
+          },
+          "reminder_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AppVerifyRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "device_name" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          }
+        }
+      },
+      "AppointmentRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "customer_desired_tasks" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "customer_desired_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customer_email" : {
+            "type" : "string"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "customer_phone_number" : {
+            "type" : "string"
+          },
+          "employee" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "marketing_opt_out" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AppointmentResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_tasks" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppointmentTaskLineDto"
+            }
+          },
+          "checked_in_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customer_desired_tasks" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TaskResponseDto"
+            },
+            "uniqueItems" : true
+          },
+          "customer_desired_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customer_email" : {
+            "type" : "string"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "customer_phone_number" : {
+            "type" : "string"
+          },
+          "delay_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "has_app" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "loyalty_redeemed" : {
+            "type" : "boolean"
+          },
+          "offer_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "SITE", "APP", "ADMIN" ]
+          },
+          "user" : {
+            "$ref" : "#/components/schemas/UserResponseDto"
+          }
+        }
+      },
+      "AppointmentTaskLineDto" : {
+        "type" : "object",
+        "properties" : {
+          "duration_in_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "task_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "BlockRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BlockedItemResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "blocked_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BusinessHourRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "break_end" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "break_start" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "closing_time" : {
+            "type" : "string",
+            "format" : "time-local",
+            "pattern" : "^([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+          },
+          "day_of_week" : {
+            "type" : "string",
+            "maxLength" : 9,
+            "minLength" : 1
+          },
+          "opening_time" : {
+            "type" : "string",
+            "format" : "time-local",
+            "pattern" : "^([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$"
+          }
+        },
+        "required" : [ "closing_time", "day_of_week", "opening_time" ]
+      },
+      "BusinessHourResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "break_end" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "break_start" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "closing_time" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "day_of_week" : {
+            "type" : "string"
+          },
+          "opening_time" : {
+            "type" : "string",
+            "format" : "time-local"
+          }
+        }
+      },
+      "CampaignDto" : {
+        "type" : "object",
+        "properties" : {
+          "conditions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ConditionDto"
+            }
+          },
+          "content" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "scheduled_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "start_immediately" : {
+            "type" : "boolean"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "subject" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "CampaignLogDto" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "timestamp" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "CategoryResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "is_active" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "position" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "tasks" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TaskResponseDto"
+            },
+            "uniqueItems" : true
+          }
+        }
+      },
+      "Cell" : {
+        "type" : "object",
+        "properties" : {
+          "employee_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "is_override" : {
+            "type" : "boolean"
+          },
+          "override" : {
+            "type" : "boolean"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "service_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ConditionDto" : {
+        "type" : "object",
+        "properties" : {
+          "criteria" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ContentRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "text" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ContentResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "text" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ContentSectionResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "amount_of_contents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "contents" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ContentResponseDto"
+            },
+            "uniqueItems" : true
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CreateCampaignRequest" : {
+        "type" : "object",
+        "properties" : {
+          "conditions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ConditionDto"
+            }
+          },
+          "content" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "scheduled_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "start_immediately" : {
+            "type" : "boolean"
+          },
+          "subject" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CustomerOverviewResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_count" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "blocked" : {
+            "type" : "boolean"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "is_blocked" : {
+            "type" : "boolean"
+          },
+          "last_appointment" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "DailyReportResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "btwPercentage" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "date" : {
+            "type" : "string"
+          },
+          "employeeLines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/EmployeeReportLineDto"
+            }
+          },
+          "totalAppointments" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalBtwAmountInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRevenueExclBtwInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRevenueInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "DelayNoticeDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "has_app" : {
+            "type" : "boolean"
+          },
+          "phone_number" : {
+            "type" : "string"
+          }
+        }
+      },
+      "DelayRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "apply_to_following" : {
+            "type" : "boolean"
+          },
+          "minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "DelayResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "notified" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DelayNoticeDto"
+            }
+          }
+        }
+      },
+      "EmailCorrection" : {
+        "type" : "object",
+        "properties" : {
+          "account_moved" : {
+            "type" : "boolean"
+          },
+          "appointments_updated" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cards_merged" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "EmailCorrectionRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "new_email" : {
+            "type" : "string"
+          },
+          "old_email" : {
+            "type" : "string"
+          }
+        }
+      },
+      "EmployeeReportLineDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointmentCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "appointments" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ReportAppointmentLineDto"
+            }
+          },
+          "btwAmountInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "commissionAmountInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "commissionPercentage" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "employeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employeeName" : {
+            "type" : "string"
+          },
+          "totalDurationInMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRevenueExclBtwInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRevenueInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "EmployeeRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "business_hours" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BusinessHourRequestDto"
+            },
+            "uniqueItems" : true
+          },
+          "commission_percentage" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "first_name" : {
+            "type" : "string"
+          },
+          "last_name" : {
+            "type" : "string"
+          },
+          "password" : {
+            "type" : "string"
+          }
+        }
+      },
+      "EmployeeRow" : {
+        "type" : "object",
+        "properties" : {
+          "first_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "last_name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "EmployeeServicePriceMatrixDto" : {
+        "type" : "object",
+        "properties" : {
+          "cells" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Cell"
+            }
+          },
+          "employees" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/EmployeeRow"
+            }
+          },
+          "services" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ServiceColumn"
+            }
+          }
+        }
+      },
+      "EmployeeServicePriceRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "employee_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 0
+          },
+          "service_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "employee_id", "price_in_cents", "service_id" ]
+      },
+      "JwtResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoginRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "password" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyCard" : {
+        "type" : "object",
+        "properties" : {
+          "customer_name" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "full" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "reward_text" : {
+            "type" : "string"
+          },
+          "stamps" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "stamps_required" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "LoyaltyEvent" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "type" : {
+            "type" : "string",
+            "enum" : [ "STAMP", "REDEEM", "UNDO", "MERGE" ]
+          },
+          "undone" : {
+            "type" : "boolean"
+          },
+          "user_name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyRedeemRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "without_appointment" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "LoyaltyScan" : {
+        "type" : "object",
+        "properties" : {
+          "card" : {
+            "$ref" : "#/components/schemas/LoyaltyCard"
+          },
+          "today_appointments" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LoyaltyTodayAppointmentDto"
+            }
+          },
+          "warning" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyScanRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "qr_payload" : {
+            "type" : "string"
+          }
+        }
+      },
+      "LoyaltyStampRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          }
+        }
+      },
+      "LoyaltyTodayAppointmentDto" : {
+        "type" : "object",
+        "properties" : {
+          "checked_in" : {
+            "type" : "boolean"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "loyalty_redeemed" : {
+            "type" : "boolean"
+          },
+          "services" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "stamped" : {
+            "type" : "boolean"
+          },
+          "time" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "ManualEntryRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "amount_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "employee_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "entry_date" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ManualEntryResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "amount_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "employee_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "entry_date" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "MonthlyReportResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "btwPercentage" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "employeeLines" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/EmployeeReportLineDto"
+            }
+          },
+          "loyaltyRedemptionsCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "loyaltyRedemptionsWithoutAppointmentCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "month" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "monthName" : {
+            "type" : "string"
+          },
+          "offerBookingsCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalAppointments" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalBtwAmountInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRevenueExclBtwInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalRevenueInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "workingDays" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "Notifications" : {
+        "type" : "object",
+        "properties" : {
+          "loyalty" : {
+            "type" : "boolean"
+          },
+          "promotions" : {
+            "type" : "boolean"
+          },
+          "reminder" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "OfferAdmin" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "bookable_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "booked_count" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employee_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "ended_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OfferItem"
+            }
+          },
+          "notified_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "notified_count" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "ACTIVE", "ENDED" ]
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "valid_from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "valid_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OfferItem" : {
+        "type" : "object",
+        "properties" : {
+          "discount_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "task_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "OfferRequest" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "bookable_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "employee_ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "uniqueItems" : true
+          },
+          "image_url" : {
+            "type" : "string"
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/OfferItem"
+            }
+          },
+          "notify" : {
+            "type" : "boolean"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "valid_from" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "valid_until" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "OmissionRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "closing_time" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "is_open" : {
+            "type" : "boolean"
+          },
+          "open" : {
+            "type" : "boolean"
+          },
+          "opening_time" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "users" : {
+            "type" : "array",
+            "description" : "E-mailadressen van de medewerkers voor wie de vrijstelling geldt. Een lege lijst maakt een vrijstelling die voor niemand geldt en geen effect heeft; het is géén sluiting van de hele zaak (geef daarvoor alle medewerkers op).",
+            "items" : {
+              "type" : "string"
+            },
+            "uniqueItems" : true
+          }
+        }
+      },
+      "OmissionResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "closing_time" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "is_open" : {
+            "type" : "boolean"
+          },
+          "open" : {
+            "type" : "boolean"
+          },
+          "opening_time" : {
+            "type" : "string",
+            "format" : "time-local"
+          },
+          "users" : {
+            "type" : "array",
+            "description" : "Medewerkers voor wie deze vrijstelling geldt, oplopend op id. Beschikbaarheid en boekingen kijken alleen naar de vrijstellingen van de medewerker zelf. Een lege lijst betekent dus dat de vrijstelling voor niemand geldt en geen effect heeft; het is géén sluiting van de hele zaak (selecteer daarvoor alle medewerkers).",
+            "items" : {
+              "$ref" : "#/components/schemas/OmissionUserDto"
+            }
+          }
+        }
+      },
+      "OmissionUserDto" : {
+        "type" : "object",
+        "description" : "Medewerker voor wie de vrijstelling geldt.",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "Id van de medewerker (zelfde id als in /api/v1/employees).",
+            "example" : 3
+          },
+          "name" : {
+            "type" : "string",
+            "description" : "Voor- en achternaam van de medewerker.",
+            "example" : "Jan Jansen"
+          }
+        }
+      },
+      "PageCustomerOverviewResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/CustomerOverviewResponseDto"
+            }
+          },
+          "empty" : {
+            "type" : "boolean"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageRevokedAppointmentResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RevokedAppointmentResponseDto"
+            }
+          },
+          "empty" : {
+            "type" : "boolean"
+          },
+          "first" : {
+            "type" : "boolean"
+          },
+          "last" : {
+            "type" : "boolean"
+          },
+          "number" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PageableObject" : {
+        "type" : "object",
+        "properties" : {
+          "offset" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pageNumber" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pageSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "paged" : {
+            "type" : "boolean"
+          },
+          "sort" : {
+            "$ref" : "#/components/schemas/SortObject"
+          },
+          "unpaged" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PortfolioItemResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "alt" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "image" : {
+            "type" : "string",
+            "format" : "byte"
+          },
+          "image_type" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PreferenceResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "enabled" : {
+            "type" : "boolean"
+          },
+          "icon" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "is_enabled" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PreviewCampaignRequest" : {
+        "type" : "object",
+        "properties" : {
+          "conditions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ConditionDto"
+            }
+          }
+        }
+      },
+      "ProblemDetail" : {
+        "type" : "object",
+        "properties" : {
+          "detail" : {
+            "type" : "string"
+          },
+          "instance" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "properties" : {
+            "type" : "object",
+            "additionalProperties" : { }
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string",
+            "format" : "uri"
+          }
+        }
+      },
+      "ProductSaleRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "employee_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sale_date" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProductSaleResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "employee_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sale_date" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ProfileResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "avatar" : {
+            "type" : "string",
+            "format" : "byte"
+          },
+          "avatar_type" : {
+            "type" : "string"
+          },
+          "first_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "last_name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ReportAppointmentLineDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "appointmentTime" : {
+            "type" : "string"
+          },
+          "customerName" : {
+            "type" : "string"
+          },
+          "durationInMinutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "servicesDescription" : {
+            "type" : "string"
+          },
+          "totalPriceInCents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "RevokeAppointmentsRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "ids" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            },
+            "minItems" : 1
+          },
+          "notify_customers" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "ids" ]
+      },
+      "RevokeAppointmentsResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "mails_queued" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "revoked" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "RevokedAppointmentResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointment_time" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "cancellation_mail" : {
+            "type" : "boolean"
+          },
+          "customer_email" : {
+            "type" : "string"
+          },
+          "customer_name" : {
+            "type" : "string"
+          },
+          "customer_phone_number" : {
+            "type" : "string"
+          },
+          "employee_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "revoked_at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "revoked_by_name" : {
+            "type" : "string"
+          },
+          "services" : {
+            "type" : "string"
+          },
+          "source" : {
+            "type" : "string",
+            "enum" : [ "BULK", "SINGLE", "CUSTOMER" ]
+          },
+          "total_price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "ServiceColumn" : {
+        "type" : "object",
+        "properties" : {
+          "base_price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SiteContentDto" : {
+        "type" : "object",
+        "properties" : {
+          "reviews" : {
+            "type" : "array",
+            "description" : "Alleen de zichtbare reviews, op sortOrder en dan id; de uitgelichte zit ertussen",
+            "items" : {
+              "$ref" : "#/components/schemas/SiteContentReviewDto"
+            }
+          },
+          "texts" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "$ref" : "#/components/schemas/SiteContentTextDto"
+            },
+            "description" : "Alle teksten, met als sleutel de tekst-key (bijv. hero.titel)"
+          }
+        }
+      },
+      "SiteContentReviewDto" : {
+        "type" : "object",
+        "properties" : {
+          "featured" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "reviewDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "text" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SiteContentTextDto" : {
+        "type" : "object",
+        "properties" : {
+          "size" : {
+            "type" : [ "string", "null" ],
+            "enum" : [ "SMALL", "MEDIUM", "LARGE" ]
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SiteReviewDto" : {
+        "type" : "object",
+        "properties" : {
+          "featured" : {
+            "type" : "boolean"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "reviewDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "text" : {
+            "type" : "string"
+          },
+          "visible" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SiteReviewRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "featured" : {
+            "type" : "boolean",
+            "description" : "Groot bovenaan; haalt de uitlichting bij de andere weg en maakt de review zichtbaar"
+          },
+          "name" : {
+            "type" : "string",
+            "description" : "Naam van de klant, 1 tot 100 tekens",
+            "example" : "Vincent Hensen-Oosterdijk"
+          },
+          "reviewDate" : {
+            "type" : "string",
+            "format" : "date",
+            "description" : "Datum van de review (JJJJ-MM-DD), niet in de toekomst",
+            "example" : "2025-10-01"
+          },
+          "text" : {
+            "type" : "string",
+            "description" : "De review, 1 tot 2000 tekens",
+            "example" : "Telkens weer van zwerver tot popster in 40 minuten!"
+          },
+          "visible" : {
+            "type" : "boolean",
+            "description" : "Op de site"
+          }
+        }
+      },
+      "SiteTextDto" : {
+        "type" : "object",
+        "properties" : {
+          "defaultValue" : {
+            "type" : "string"
+          },
+          "key" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "multiline" : {
+            "type" : "boolean"
+          },
+          "section" : {
+            "type" : "string"
+          },
+          "sizable" : {
+            "type" : "boolean"
+          },
+          "size" : {
+            "type" : [ "string", "null" ],
+            "description" : "Alleen bij een sizable tekst; anders null",
+            "enum" : [ "SMALL", "MEDIUM", "LARGE" ]
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "updatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "value" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SiteTextUpdateDto" : {
+        "type" : "object",
+        "properties" : {
+          "key" : {
+            "type" : "string",
+            "description" : "De key van de tekst, bijv. hero.titel",
+            "example" : "hero.titel"
+          },
+          "size" : {
+            "type" : [ "string", "null" ],
+            "description" : "Grootte van een kop (alleen als sizable); anders null",
+            "enum" : [ "SMALL", "MEDIUM", "LARGE" ],
+            "example" : "MEDIUM"
+          },
+          "value" : {
+            "type" : "string",
+            "description" : "De nieuwe tekst: platte tekst, niet leeg, hooguit 5000 tekens. Een witregel begint een nieuwe alinea.",
+            "example" : "Damster Barbershop."
+          }
+        }
+      },
+      "SortObject" : {
+        "type" : "object",
+        "properties" : {
+          "empty" : {
+            "type" : "boolean"
+          },
+          "sorted" : {
+            "type" : "boolean"
+          },
+          "unsorted" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "TaskCategoryRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "is_active" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "position" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "TaskRequestDto" : {
+        "type" : "object",
+        "properties" : {
+          "category_id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "duration_in_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "is_active" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "TaskResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "active" : {
+            "type" : "boolean"
+          },
+          "category" : {
+            "$ref" : "#/components/schemas/CategoryResponseDto"
+          },
+          "duration_in_minutes" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "is_active" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "price_in_cents" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "UnsubscribeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string"
+          }
+        }
+      },
+      "UnsubscribeStatsDto" : {
+        "type" : "object",
+        "properties" : {
+          "unsubscribed_count" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "UserResponseDto" : {
+        "type" : "object",
+        "properties" : {
+          "appointments" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AppointmentResponseDto"
+            },
+            "uniqueItems" : true
+          },
+          "avatar" : {
+            "type" : "string",
+            "format" : "byte"
+          },
+          "avatar_type" : {
+            "type" : "string"
+          },
+          "business_hours" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BusinessHourResponseDto"
+            },
+            "uniqueItems" : true
+          },
+          "commission_percentage" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "first_name" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "last_name" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "appBearerAuth" : {
+        "bearerFormat" : "opaak app-token",
+        "description" : "Sessietoken van de Damster-app (dapp_...), uit POST /api/v1/app/auth/verify. Geldt voor de endpoints onder /api/v1/app, behalve de publieke.",
+        "scheme" : "bearer",
+        "type" : "http"
+      },
+      "bearerAuth" : {
+        "bearerFormat" : "JWT",
+        "scheme" : "bearer",
+        "type" : "http"
+      },
+      "cookieAuth" : {
+        "in" : "cookie",
+        "name" : "__Host-damster_auth",
+        "type" : "apiKey"
+      }
+    }
+  }
+}
